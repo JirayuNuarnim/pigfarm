@@ -6501,7 +6501,7 @@ function expDayFarmTableHTML(){
   });
 }
 function expDayFarmPreviewHTML(){ // ⚰️ ตารางตาย/คัด/ขายขุนรายวัน — ดูก่อนดึง (หน้าตาเดียวกับภาพรวมรายหลัง)
-  const R=expDayFarmRows(), fm=v=>Math.round(Number(v)||0).toLocaleString('th-TH'), f1=v=>(Number(v)||0).toLocaleString('th-TH',{maximumFractionDigits:1}), CAP=60, shown=R.days.slice(0,CAP);
+  const R=expDayFarmRows(), pk2=a=>{ const f2=v=>v.toLocaleString('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}); return a.soldW?`<td class="num" style="${'border-left:1px solid rgba(47,111,99,.22)'}">${f2(a.soldVal/a.soldW)}</td><td class="num">${f2((a.soldVal-(a.dSold||0))/a.soldW)}</td>`:'<td class="num" style="opacity:.5;border-left:1px solid rgba(47,111,99,.22)">-</td><td class="num" style="opacity:.5">-</td>'; }, fm=v=>Math.round(Number(v)||0).toLocaleString('th-TH'), f1=v=>(Number(v)||0).toLocaleString('th-TH',{maximumFractionDigits:1}), CAP=60, shown=R.days.slice(0,CAP);
   const DB='1px solid rgba(47,111,99,.22)', DL='border-left:'+DB, DR='border-right:'+DB;
   const discTd=(v,tip)=>v>0?`<td class="num" style="color:var(--bad);font-weight:700"${tip?` title="${escA(tip)}"`:''}>−${fm(v)}</td>`:`<td class="num" style="opacity:.5">-</td>`;
   const tipK=(a,ks)=>expDiscTip((a.discList||[]).filter(x=>ks.includes(expDiscKind(x))));
@@ -6509,18 +6509,18 @@ function expDayFarmPreviewHTML(){ // ⚰️ ตารางตาย/คัด/�
   const mid=a=>`${grp(a.smN,a.smW,a.smV,a.dSm,tipK(a,['sm']))}${grp(a.bgN,a.bgW,a.bgV,a.dBg,tipK(a,['bg']))}${grp(a.cullN,a.cullW,a.cullVal,a.dCull,tipK(a,['cull']))}${grp(a.soldN,a.soldW,a.soldVal,a.dSold,tipK(a,['sold']),1)}`;
   let trs='';
   shown.forEach(x=>{
-    x.farms.forEach((a,i)=>{ trs+=`<tr><td style="white-space:nowrap">${i?'':'<b>'+escA(x.label)+'</b>'}</td><td style="white-space:nowrap">${escA(a.farm)}</td><td class="num">${fm(a.n)}</td>${mid(a)}<td class="num" style="font-weight:700">${fm(a.net)}</td></tr>`; });
-    if(x.farms.length>1) trs+=`<tr style="font-weight:900;background:var(--soft)"><td></td><td style="white-space:nowrap">รวมทุกฟาร์ม</td><td class="num">${fm(x.tot.n)}</td>${mid(x.tot)}<td class="num">${fm(x.tot.net)}</td></tr>`;
+    x.farms.forEach((a,i)=>{ trs+=`<tr><td style="white-space:nowrap">${i?'':'<b>'+escA(x.label)+'</b>'}</td><td style="white-space:nowrap">${escA(a.farm)}</td><td class="num">${fm(a.n)}</td>${mid(a)}<td class="num" style="font-weight:700">${fm(a.net)}</td>${pk2(a)}</tr>`; });
+    if(x.farms.length>1) trs+=`<tr style="font-weight:900;background:var(--soft)"><td></td><td style="white-space:nowrap">รวมทุกฟาร์ม</td><td class="num">${fm(x.tot.n)}</td>${mid(x.tot)}<td class="num">${fm(x.tot.net)}</td>${pk2(x.tot)}</tr>`;
   });
   const G=R.grand, R2='rowspan="2" style="vertical-align:bottom"';
   const sub=last=>`<th class="num" style="${DL}">ตัว</th><th class="num">กก.</th><th class="num">บาท</th><th class="num" style="color:var(--bad)">ส่วนลด</th><th class="num" style="${last?DR:''}">คงเหลือ</th>`;
   const hd=(lab,last,tip)=>`<th colspan="5" style="text-align:center;${DL};${last?DR+';':''}border-bottom:${DB}"${tip?` title="${tip}"`:''}>${lab}</th>`;
   return `<div style="overflow-x:auto;margin-top:10px"><table>
     <thead><tr><th ${R2}>วันที่</th><th ${R2}>ฟาร์ม</th><th class="num" rowspan="2" style="vertical-align:bottom;line-height:1.25">หลังที่<br>มีรายการ</th>${hd('ตาย',0,'นน. 1–69 กก.')}${hd('ตายใหญ่',0,'นน. 70 กก. ขึ้นไป')}${hd('คัดขาย',0)}${hd('ขายขุน',1)}
-      <th class="num" rowspan="2" style="vertical-align:bottom;line-height:1.25" title="คงเหลือ ตาย + ตายใหญ่ + คัดขาย + ขายขุน (หักส่วนลดแล้ว)">รายได้<br>สุทธิ</th></tr>
-      <tr>${sub(0)}${sub(0)}${sub(0)}${sub(1)}</tr></thead>
-    <tbody>${trs}<tr style="font-weight:900"><td colspan="3">รวม ${fmt(R.days.length)} วัน</td>${mid(G)}<td class="num">${fm(G.net)}</td></tr></tbody></table></div>
-    <div class="sub" style="margin-top:6px">${R.days.length>CAP?`แสดง ${CAP} จาก ${fmt(R.days.length)} วัน — ไฟล์ Excel มีครบ · `:''}ส่วนลด = ยอดที่หักภายหลังจากลูกค้า ลงที่วันขายของบิลเดิม (ชี้ที่ตัวเลขแดงเพื่อดูว่าหักบิลไหน) · ไฟล์ Excel มีราคาขายขุน บ./กก. ตามบิล และสุทธิ (หักส่วนลดแล้ว) เพิ่ม · นับเฉพาะวันที่มีรายการ</div>`;
+      <th class="num" rowspan="2" style="vertical-align:bottom;line-height:1.25" title="คงเหลือ ตาย + ตายใหญ่ + คัดขาย + ขายขุน (หักส่วนลดแล้ว)">รายได้<br>สุทธิ</th><th colspan="2" style="text-align:center;${DL};border-bottom:${DB}" title="ตามบิล = ขายขุน บาท ÷ กก. · สุทธิ = (บาท − ส่วนลด) ÷ กก.">ขายขุน บ./กก.</th></tr>
+      <tr>${sub(0)}${sub(0)}${sub(0)}${sub(1)}<th class="num" style="${DL}">ตามบิล</th><th class="num">สุทธิ</th></tr></thead>
+    <tbody>${trs}<tr style="font-weight:900"><td colspan="3">รวม ${fmt(R.days.length)} วัน</td>${mid(G)}<td class="num">${fm(G.net)}</td>${pk2(G)}</tr></tbody></table></div>
+    <div class="sub" style="margin-top:6px">${R.days.length>CAP?`แสดง ${CAP} จาก ${fmt(R.days.length)} วัน — ไฟล์ Excel มีครบ · `:''}ส่วนลด = ยอดที่หักภายหลังจากลูกค้า ลงที่วันขายของบิลเดิม (ชี้ที่ตัวเลขแดงเพื่อดูว่าหักบิลไหน) · ขายขุน บ./กก. ตามบิล = ก่อนหักส่วนลด · สุทธิ = หักส่วนลดแล้ว · นับเฉพาะวันที่มีรายการ</div>`;
 }
 function exportExpDayFarm(){ const R=expDayFarmRows(); if(!R.days.length){toast('ไม่มีรายการตาย/คัด/ขายตามตัวกรอง');return;} downloadXls('ตาย-คัด-ขาย_รายวันทุกฟาร์ม'+expNameSfx()+'.xls', expDayFarmTableHTML()); toast('ส่งออกรายวันทุกฟาร์ม '+R.days.length+' วัน ✓'); }
 /* 📋 691102e (เจ้าของ 2 พ.ย. 69): "ฟอร์มสรุปหมูตาย+คัดขายรายวัน" แบบไฟล์ Excel ที่ทีมทำมือ (ต้นแบบ วันครู2) — 1 ชีต/เดือน · ครบทุกวันในเดือน · แถวรวมท้าย
