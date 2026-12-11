@@ -1707,7 +1707,7 @@ function vetDeathAlertCheck(){
    ไม่ยอมดึงเวอร์ชันใหม่จากเซิร์ฟเวอร์ → เคยทำให้เขียนข้อมูลลงเซิร์ฟเวอร์เก่าหลังย้ายบ้าน
    → แอปเช็ค version.json (ข้ามแคชด้วย no-store + ?t=) ทุก 5 นาที + ตอนกลับมาเปิดจอ
      เจอ build ใหม่ → เซฟของค้าง แล้วรีโหลดด้วย ?v=<build> ใหม่ (query เปลี่ยน = เบราว์เซอร์ต้องดึงของจริง) */
-const APP_BUILD='691211c';
+const APP_BUILD='691211d';
 /* ── 📷 qrcode-generator (c) Kazuhiko Arase — MIT License (https://github.com/kazuhikoarase/qrcode-generator) — ฝังไว้ในไฟล์เพื่อสร้าง QR แม่รายตัวแบบไม่พึ่งเน็ตภายนอก ── */
 var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 /* ── จบ qrcode-generator ── */
@@ -19769,7 +19769,27 @@ function rvBuild(){ // รวมใบรับเงินของวันท
   const issuers=RV_CLERKS.map(c=>c[0]).concat(Object.keys(cnt).filter(u=>!RV_CLERKS.some(c=>c[0]===u)).sort());
   const docs=all.filter(d=>!RV.by||(d.issued_by||'-')===RV.by);
   const tx=[], tIdx={};
-  docs.slice().sort((a,b)=>String(a.issued_at||'').localeCompare(String(b.issued_at||''))).forEach(d=>{
+  /* 🧾 691211b รับเงินที่มีสลิปรายใบ (data.slips + data.grp) → 1 การโอน = 1 สลิปจริง (ตรงสเตทเม้น)
+     เงินแต่ละสลิปตัดเข้าบิลเก่าก่อน (ลำดับเดียวกับตอนรับเงิน) · บิลเดียวอาจแบ่งอยู่ 2 สลิป */
+  const gIdx={}, gList=[];
+  docs.forEach(d=>{ const dd=d.data||{}; if(!dd.grp||!Array.isArray(dd.slips)||!dd.slips.some(x=>x&&x.k!=='doc'&&(+x.a||0)>0)) return;
+    const k=(d.customer_id||d.customer_name)+'|'+dd.grp; if(!gIdx[k]){ gIdx[k]={k:k, docs:[], slips:dd.slips}; gList.push(gIdx[k]); } gIdx[k].docs.push(d); });
+  const inG=new Set([].concat(...gList.map(g=>g.docs.map(d=>d.id))));
+  gList.forEach(g=>{
+    const bd=d=>{ const bi=lgDocBill(d); return [String(bi.dateISO||''), String(bi.web||bi.no||'')]; };
+    const ds=g.docs.slice().sort((a,b)=>{ const x=bd(a), y=bd(b); return x[0].localeCompare(y[0])||x[1].localeCompare(y[1]); });
+    const q=ds.map(d=>{ const bi=lgDocBill(d), b=d.sale_id&&typeof SALE_BILLS!=='undefined'?SALE_BILLS.find(x=>x.id===d.sale_id):null; return {d:d, left:+d.amount||0, no:bi.web||bi.no||'', farm:bi.farm||(b&&b.farm)||''}; });
+    const sl=g.slips.filter(x=>x&&x.k!=='doc'&&(+x.a||0)>0).slice().sort((a,b)=>String((a.d||'')+(a.t||'')).localeCompare(String((b.d||'')+(b.t||''))));
+    const d0=ds[0];
+    sl.forEach((x,i)=>{ let rem=lgRaR2(+x.a||0); const t={key:'s|'+g.k+'|'+i, cust:d0.customer_name||'-', method:d0.method||'', acc0:String(x.acc||(d0.data||{}).acc||''), docs:[], bills:[], amt:lgRaR2(+x.a||0), slip:x};
+      while(rem>0.004&&q.length){ const h=q[0], a=lgRaR2(Math.min(h.left,rem)); if(a>0.004){ t.bills.push({no:h.no, amt:a, farm:h.farm}); if(t.docs.indexOf(h.d)<0) t.docs.push(h.d); }
+        h.left=lgRaR2(h.left-a); rem=lgRaR2(rem-a); if(h.left<=0.004) q.shift(); }
+      if(rem>0.004) t.bills.push({no:'(โอนเกินยอดบิล — แจ้งเจ้าของ)', amt:rem, farm:''});
+      tx.push(t); });
+    const rest=q.filter(h=>h.left>0.004);
+    if(rest.length){ const t={key:'s|'+g.k+'|rest', cust:d0.customer_name||'-', method:d0.method||'', acc0:String((d0.data||{}).acc||''), docs:rest.map(h=>h.d), bills:rest.map(h=>({no:h.no, amt:h.left, farm:h.farm})), amt:lgRaR2(rest.reduce((s,h)=>s+h.left,0))}; tx.push(t); }
+  });
+  docs.filter(d=>!inG.has(d.id)).slice().sort((a,b)=>String(a.issued_at||'').localeCompare(String(b.issued_at||''))).forEach(d=>{
     const dd=d.data||{}, slip=String(dd.slip||''), acc0=String(dd.acc||'');
     const k=[d.customer_id||d.customer_name, d.method||'', slip||('t'+String(d.issued_at||'').slice(0,16)), acc0].join('|');
     let t=tIdx[k]; if(!t){ t={key:k, cust:d.customer_name||'-', method:d.method||'', acc0:acc0, docs:[], bills:[], amt:0}; tIdx[k]=t; tx.push(t); }
@@ -19789,7 +19809,10 @@ function rvBuild(){ // รวมใบรับเงินของวันท
     v.branch=rvBranch([].concat(...v.txs.map(t=>t.bills.map(b=>b.farm))));
     const pa=lgAccById(v.acc);   // 691210d ผู้ใช้ 10 ธ.ค. 69: เงินเข้าบัญชีส่วนตัว → หัวบริษัทตามฟาร์ม (RV_PERSON_HEAD)
     if(v.info&&pa&&pa.person){ const h=rvPersonHead([].concat(...v.txs.map(t=>t.bills.map(b=>b.farm)))); if(h) v.info=Object.assign({},v.info,{head:h}); }
-    v.rc=[].concat(...v.txs.map(t=>t.docs.map(d=>d.doc_no))).filter(x=>x&&x.indexOf('รอเลข')<0); });
+    v.rc=[...new Set([].concat(...v.txs.map(t=>t.docs.map(d=>d.doc_no))).filter(x=>x&&x.indexOf('รอเลข')<0))];
+    const sx=v.txs.map(t=>t.slip).filter(Boolean);   // 🧾 691211b ใบต่อสลิป: วันที่ตามสลิป + เวลา/เลขอ้างอิงท้ายใบ (จับคู่สเตทเม้น)
+    if(sx.length===1&&v.txs.length===1&&sx[0].d) v.slipDate=sx[0].d;
+    v.slipTxt=sx.map(x=>[x.d?rvDateShort(x.d):'', x.t||'', x.r?'อ้างอิง '+x.r:''].filter(Boolean).join(' ')).filter(Boolean).join(' / '); });
   return {tx:tx, vs:vs, issuers:issuers, cnt:cnt, n:all.length};
 }
 function rvVoucherHTML(v){
@@ -19808,7 +19831,7 @@ function rvVoucherHTML(v){
     +'<div></div><div style="text-align:center"><div style="font-size:17px;font-weight:800;letter-spacing:.5px">'+escA(inf.head)+'</div><div style="font-size:15px;font-weight:700;margin-top:3px">ใบสำคัญรับเงิน</div></div>'
     +'<div style="text-align:right;font-size:13px;padding-bottom:3px">เลขที่ <span style="display:inline-block;width:110px;border-bottom:1px dotted #888">&nbsp;</span></div></div>'
     +'<div style="display:flex;justify-content:space-between;align-items:end;margin:6px 0 4px;font-size:13.5px">'
-    +'<div style="font-weight:700">สาขา'+escA(v.branch||'-')+'</div><div>วันที่ <b style="display:inline-block;min-width:90px;text-align:right">'+escA(rvDateShort(RV.date))+'</b></div></div>'
+    +'<div style="font-weight:700">สาขา'+escA(v.branch||'-')+'</div><div>วันที่ <b style="display:inline-block;min-width:90px;text-align:right">'+escA(rvDateShort(v.slipDate||RV.date))+'</b></div></div>'
     +'<table style="width:100%;border-collapse:collapse;table-layout:fixed;border:1.5px solid #222">'
     +'<colgroup><col style="width:10.5%"><col style="width:9.5%"><col style="width:12.5%"><col style="width:10.5%"><col style="width:17%"><col style="width:25.5%"><col style="width:14.5%"></colgroup>'
     +'<thead><tr><th style="'+th+';white-space:normal;line-height:1.25">เลขบัญชี<br>ธนาคาร</th><th style="'+th+';white-space:normal;line-height:1.25">รหัส<br>บัญชี</th><th style="'+th+'">จำนวนเงิน</th><th style="'+th+'">รหัสลูกค้า</th><th style="'+th+'">ชื่อลูกค้า</th><th style="'+th+'">บิลเลขที่</th><th style="'+th+'">จำนวนเงิน</th></tr></thead>'
@@ -19820,7 +19843,7 @@ function rvVoucherHTML(v){
     +'<div style="display:flex;justify-content:space-between;margin-top:16px;font-size:13px">'
     +'<div>ผู้จัดทำ <span style="display:inline-block;width:210px;border-bottom:1px dotted #888">&nbsp;</span></div>'
     +'<div>วันที่ <span style="display:inline-block;width:190px;border-bottom:1px dotted #888;text-align:center">'+escA(rvDateShort(todayISO()))+'</span></div></div>'
-    +(v.rc.length?'<div style="margin-top:6px;font-size:9.5px;color:#777;text-align:right">อ้างอิงระบบ: '+escA(v.rc.join(', '))+'</div>':'')
+    +((v.rc.length||v.slipTxt)?'<div style="margin-top:6px;font-size:9.5px;color:#777;text-align:right">'+(v.slipTxt?'สลิป '+escA(v.slipTxt)+(v.rc.length?' · ':''):'')+(v.rc.length?'อ้างอิงระบบ: '+escA(v.rc.join(', ')):'')+'</div>':'')
     +'</div>';
 }
 function rvOpen(){ if(!RV.date) RV.date=todayISO(); RV.skip={};
@@ -20097,6 +20120,7 @@ function lgCreditOf(name){ // 💳 เครดิตหักหน้าบิ
    เห็นเฉพาะบัญชีใน LG_WARN_USERS (อุ้ม/แหม่ม/weelarporn ตั้งสิทธิ์เป็นเจ้าของ จึงแยกด้วยชื่อบัญชี · 001bam 002ajpan ไม่เห็น) */
 const LG_WARN_USERS=['account','owner','aoy'];
 const LG_WARN_FROM=Date.parse('2026-12-11T00:00:00+07:00');
+const LG_WARN_CHK=/\[ตรวจแล้ว/;   /* ✔️ 691211b เจ้าของ 11 ธ.ค. 69: "ให้ขึ้นไว้ แล้วฉันมาตรวจแจ้งเธอก็ให้หายไป" — ⚠️ ขึ้นค้างจนเจ้าของตรวจ แล้วปิดทีละรายการ: บิล = editLog[i].chk {by,at,note} · รายการไม่ผูกบิล = หมายเหตุมี [ตรวจแล้ว …] */
 function lgWarnView(){ const u=String((CURRENT_USER&&CURRENT_USER.username)||'').toLowerCase(); return lgFinView()&&LG_WARN_USERS.includes(u); }
 function lgNum(v){ const n=parseFloat(String(v==null?'':v).replace(/[,\s]/g,'')); return isFinite(n)?n:null; }
 function lgArFlags(){
@@ -20106,7 +20130,9 @@ function lgArFlags(){
   const ix=lgIx(), seen=new Set();
   LG.entries.forEach(e=>{ if(!e||e.voided) return;
     if(e.sale_id==null){ if(e.entry_type==='adjustment'||e.entry_type==='payment'){ const a=+e.amount||0; if(Math.abs(a)<0.5) return; const f=get(e.customer_id);
-        if(a>0) f.unlPos+=a; f.warn+=Math.abs(a);
+        if(a>0) f.unlPos+=a;
+        if(LG_WARN_CHK.test(String(e.note||''))) return;   // ✔️ 691211b เจ้าของตรวจแล้ว (เขียน [ตรวจแล้ว ...] ต่อท้ายหมายเหตุ) = ไม่ขึ้น ⚠️
+        f.warn+=Math.abs(a);
         f.items.push({d:e.entry_date, kind:e.entry_type==='adjustment'?'ปรับยอดไม่ผูกบิล':'รับเงินไม่ผูกบิล', amt:a, who:e.clerk||'-', note:e.note||''}); }
       return; }
     if(e.entry_type!=='invoice'||seen.has(e.sale_id)) return; seen.add(e.sale_id);
@@ -20118,7 +20144,7 @@ function lgArFlags(){
       return; }   // ยังจ่ายไม่ครบ = ไม่ใช่ใส่ส่วนลดหลังรับเงิน
     const pays=es.filter(x=>x.entry_type==='payment').map(x=>Date.parse(x.created_at||'')).filter(t=>isFinite(t)); if(!pays.length) return;
     const t0=Math.min.apply(null,pays), b=bills.get(e.sale_id); if(!b||!Array.isArray(b.editLog)) return;
-    b.editLog.forEach(g=>{ const ts=+g.ts||0; if(ts<=t0||ts<LG_WARN_FROM) return;
+    b.editLog.forEach(g=>{ const ts=+g.ts||0; if(ts<=t0||ts<LG_WARN_FROM||g.chk) return;   // ✔️ 691211b g.chk = เจ้าของตรวจแล้ว ไม่ขึ้น ⚠️
       (g.changes||[]).forEach(ch=>{ if(ch.label!=='ยอดสุทธิ') return; const fr=lgNum(ch.from), to=lgNum(ch.to); if(fr==null||to==null||fr-to<0.5) return;
         f.warn+=fr-to;
         f.items.push({d:new Date(ts).toISOString().slice(0,10), kind:'ลดยอดบิลหลังรับเงิน', amt:-(fr-to), who:g.by||'-', note:(b.billNo?(b.billBook||'-')+'/'+b.billNo+' · ':'')+(b.webNo||'')+' · '+fmt(fr)+' → '+fmt(to)}); }); }); });
@@ -20221,7 +20247,7 @@ function lgAddEntryLocal(o){ // สร้างรายการเงิน (p
   if(o.entry_type==='payment'){
     doc={id:'doc_'+e.id, doc_type:'receipt', doc_no:'(รอเลขทางการ)', sale_id:e.sale_id, ledger_id:e.id, customer_id:e.customer_id,
       customer_name:e.customer_name, amount:Math.abs(amt), method:e.method, responsible:e.responsible, issued_by:whoNow(),
-      issued_at:new Date().toISOString(), _temp:true, data:Object.assign({note:e.note}, o.slip?{slip:o.slip}:{}, o.acc?{acc:o.acc}:{})};
+      issued_at:new Date().toISOString(), _temp:true, data:Object.assign({note:e.note}, o.slip?{slip:o.slip}:{}, o.acc?{acc:o.acc}:{}, o.slips?{slips:o.slips}:{}, o.grp?{grp:o.grp}:{})};   // 🧾 691211b slips = สลิปรายใบ · grp = รับเงินรอบเดียวกัน (ใบสำคัญแยกตามสลิป)
     e.receipt_id=doc.id; LG.docs.unshift(doc);
   }
   lgPersist();
@@ -20495,7 +20521,7 @@ function renderLgCustRun(){
     const doc=e.receipt_id?(_dById.get(e.receipt_id)||null):null;
     return `<div class="fieldrow" style="${e.voided?'opacity:.45;text-decoration:line-through':''}">
       <div class="fmeta"><div class="fn">${t[0]} · ${sbThaiDate(e.entry_date)}${e.method?' · '+(e.method==='cash'?'เงินสด':e.method==='transfer'?'โอน':'หักหน้าบิล'):''}</div>
-      <div class="sub">${escA(e.note||'')}${e.responsible?' · 🧍 '+escA(e.responsible):''}${doc?' · '+escA(doc.doc_no):''}${e.voided?' · ❌ ยกเลิก: '+escA(e.void_note||''):''} · ✍️ ${escA(e.clerk||'-')}</div></div>
+      <div class="sub">${escA(e.note||'')}${e.responsible?' · 🧍 '+escA(e.responsible):''}${doc?' · '+escA(doc.doc_no):''}${(doc&&doc.data&&Array.isArray(doc.data.slips))?(function(){ const xs=doc.data.slips.filter(x=>x&&x.k!=='doc'&&x.a); return xs.length?' · 🧾 สลิป '+xs.map(x=>lgMoney(x.a)+(x.t?' '+x.t:'')).join(' + '):''; })():''}${e.voided?' · ❌ ยกเลิก: '+escA(e.void_note||''):''} · ✍️ ${escA(e.clerk||'-')}</div></div>
       <div style="text-align:right;display:flex;gap:7px;align-items:center;white-space:nowrap">
         <b style="color:${(+e.amount)>=0?'var(--bad)':'var(--ok)'}">${(+e.amount)>=0?'+':'−'}${lgMoney(Math.abs(e.amount))}</b>
         ${e.sale_id?`<button class="btn ghost sm" title="ดูรายละเอียด + รูปบิลที่ทำเสร็จ" onclick="lgViewBill('${e.sale_id}')">🧾 ดูบิล</button>`:''}
@@ -20515,14 +20541,15 @@ function renderLgCustRun(){
     <div class="card"><h3>💸 บันทึกรับเงิน <span class="more">ออกใบรับเงินให้อัตโนมัติ</span></h3>
       <div class="fgrid f4">
         <div id="lgPSForm" style="display:contents">${lgPSFormHTML(openInvs)}</div>
-        <div class="frow"><label>จำนวนเงิน (บาท) <span class="hint">ใส่ตามสลิปจริง</span></label><input id="lgPayAmt" type="number" step="1" class="cin" ${lgPaySel.length?'style="font-weight:800"':''} oninput="lgCutCalc()" value="${lgPaySel.length?Math.round(lgPaySel.reduce((s,id)=>s+lgSaleOutstanding(id),0)):(fin&&bal>0.5?Math.round(bal):'')}" placeholder="ยอดที่รับจริง"></div>
-        <div class="frow"><label>วิธีรับ</label><select id="lgPayMethod" class="cin tl"><option value="transfer">🏦 โอนเข้าบัญชี</option><option value="cash">💵 เงินสด</option></select></div>
-        ${(function(){ const la=lgAccLast(c.id,c.name); return `<div class="frow"><label>🏦 เข้าบัญชี <span class="hint" style="color:var(--bad);font-weight:700">(บังคับเมื่อโอน)</span> <span id="lgPayAccHint" class="hint" style="color:var(--ok);font-weight:700">${la?'จำจากครั้งก่อน':''}</span></label><select id="lgPayAcc" class="cin tl" onchange="this.dataset.touched=1;lgPayAccHint('')">${lgAccOptions(la)}</select></div>`; })()}
+        <div class="frow"><label>จำนวนเงิน (บาท) <span id="lgPayAmtHint" class="hint">ใส่ตามสลิปจริง</span></label><input id="lgPayAmt" type="number" step="1" class="cin" ${lgPaySel.length?'style="font-weight:800"':''} oninput="lgCutCalc()" value="${lgPaySel.length?Math.round(lgPaySel.reduce((s,id)=>s+lgSaleOutstanding(id),0)):(fin&&bal>0.5?Math.round(bal):'')}" placeholder="ยอดที่รับจริง"></div>
+        <div class="frow"><label>วิธีรับ</label><select id="lgPayMethod" class="cin tl" onchange="lgSlipRowsRe()"><option value="transfer">🏦 โอนเข้าบัญชี</option><option value="cash">💵 เงินสด</option></select></div>
         <div class="frow"><label>วันที่รับ</label><input id="lgPayDate" type="date" class="cin" value="${todayISO()}"></div>
         <div id="lgCutBox" class="frow" style="grid-column:1/-1;display:none"></div>
         <div class="frow"><label>ผู้ส่งเงิน/คนเก็บมา (เงินสด)</label><input id="lgPayResp" class="cin" placeholder="เช่น ชื่อคนที่ถือเงินมาส่ง"></div>
         <div class="frow" style="grid-column:1/-1"><label>หมายเหตุ</label><input id="lgPayNote" class="cin" placeholder="เช่น ชำระบิล 6 ก.ค. / โอน กสิกร"></div>
-        <div class="frow" style="grid-column:1/-1"><label>📷 รูปหลักฐาน <span class="hint" style="color:var(--bad);font-weight:700">(บังคับ — สลิปโอน/รูปเอกสารรับเงิน · ไม่มีหลักฐาน บันทึกรับเงิน/ปิดบิลไม่ได้)</span> <span class="hint">แนบได้หลายรูป — กดเลือกทีเดียวหลายไฟล์ได้</span></label><input id="lgPaySlip" class="cin" type="file" accept="image/*" multiple onchange="lgSlipOcrKick(this)"></div>
+        <div class="frow" style="grid-column:1/-1"><label>📷 สลิป / รูปหลักฐาน <span class="hint" style="color:var(--bad);font-weight:700">(บังคับ — ไม่มีหลักฐาน บันทึกรับเงินไม่ได้)</span> <span class="hint">1 สลิป = 1 แถว · ใส่ยอด/เวลา/เลขอ้างอิง/บัญชี ตามสลิปแต่ละใบ (ระบบอ่านจากรูปให้ก่อน ตรวจแล้วแก้ได้) · กดเลือกเพิ่มได้หลายครั้ง</span></label>
+          <input id="lgPaySlip" class="cin" type="file" accept="image/*" multiple onchange="lgSlipPick(this,'${c.id}')">
+          <div id="lgSlipRows">${lgSlipRowsHTML(c.id)}</div></div>
       </div>
       <div style="margin-top:10px"><button class="btn" onclick="lgDoPay('${c.id}')">💸 บันทึกรับเงิน + ออกใบรับเงิน</button></div></div>
     <!-- ➖ "ตกลงหักหน้าบิล (เครดิตไว้หักรอบถัดไป)" ถอดออก 28 ก.ค. 69 — ขัดกติกา "ลูกค้าไม่มีเครดิต": การหักทุกอย่างต้องจบในบิลผ่านช่อง "หัก/ลดบิล" ของบิลนั้น · กรณีพิเศษเจ้าของใช้ ✏️ ปรับปรุงยอด (มีเหตุผลบังคับ) -->
@@ -20533,6 +20560,7 @@ function renderLgCustRun(){
     ${fin?`<div class="card"><h3>🧾 รายการเดินบัญชี <span class="more">${rows.length} รายการ · ใหม่→เก่า</span></h3>${list}</div>`
       :`<div class="card"><h3>🧾 ใบรับเงินล่าสุดของลูกค้ารายนี้</h3>${lgDocSorted().filter(d=>d.customer_id===c.id&&d.doc_type==='receipt').slice(0,10).map(d=>`<div class="fieldrow"><div class="fmeta"><div class="fn">${escA(d.doc_no)} · ${sbThaiDate(String(d.issued_at||'').slice(0,10))}</div><div class="sub">${lgMoney(d.amount)} บาท · ${d.method==='cash'?'เงินสด':'โอน'}</div></div><button class="btn ghost sm" onclick="lgPrintDoc('${d.id}')">🖨</button></div>`).join('')||'<div class="sub">— ยังไม่มี —</div>'}<div class="sub" style="margin-top:8px">🔒 ยอดค้างและรายการเดินบัญชีดูได้เฉพาะเจ้าของ/ผู้ดูแล</div></div>`}`;
   try{ if(document.getElementById('lgRaBox')) lgRaCalc(); }catch(e){ console.warn('ra',e); }   // 📄 691209f
+  try{ if(LG_SLIPS.length) lgSlipRowsRe(); }catch(e){ console.warn('slips',e); }   // 🧾 691211b วาดหน้าใหม่ (โหลดเบื้องหลัง) สลิปที่แนบไว้ไม่หาย
 }
 let _lgPSInv=[], _lgPSAmt0='';
 function lgPSBarHTML(){ return `${lgPaySel.length?`<button class="btn" onclick="lgPickSelPay()">💸 รับเงิน ${fmt(lgPaySel.length)} บิลที่เลือก — รวม ${lgMoney(lgPaySel.reduce((s,id)=>s+lgSaleOutstanding(id),0))} บาท</button><button class="btn ghost sm" onclick="lgPaySel=[];lgPaySelRe()">✕ ล้างที่เลือก</button>`:`<span class="sub" style="margin:0">☑️ ลูกค้าโอนรวมหลายบิลมาก้อนเดียว? ติ๊ก "เลือก" 2 บิลขึ้นไป แล้วกดรับเงินรวดเดียว</span>`}`; }   /* ☑️ แถบปุ่มรับเงินหลายบิล ใต้ตารางบิลค้าง */
@@ -20549,7 +20577,7 @@ function lgPaySelRe(){   /* ⏱ 691124o: ติ๊ก/เอาออกบิ�
   bar.innerHTML=lgPSBarHTML(); fm.innerHTML=lgPSFormHTML(_lgPSInv);
   if(lgPaySel.length){ am.readOnly=false; am.style.background=''; am.style.fontWeight='800'; am.value=Math.round(lgPaySel.reduce((x,id)=>x+lgSaleOutstanding(id),0)); }
   else { am.readOnly=false; am.style.background=''; am.style.fontWeight=''; am.value=_lgPSAmt0; }
-  lgCutCalc();
+  lgSlipSumSync(); lgCutCalc();
 }
 /* ✂️ 691210b ตัดเศษตอนรับเงิน (เจ้าของ 10 ธ.ค. 69 — ลูกค้าโอนขาดหลักสิบ/หลักร้อย เช่นเฮียศักดิ์ 3 ธ.ค. ขาด 49 แต่เดิมช่องจำนวนเงินล็อกเท่ายอดบิล เสมียนเลยลงรับเต็ม → เงินในระบบมากกว่าธนาคาร)
    กติกา: รับเงินตามสลิปจริงเสมอ · ขาดไม่เกิน 500 บาท (เจ้าของแก้จาก 1,000 → 500 วันที่ 10 ธ.ค.) ติ๊ก "ลูกค้าตัดเศษ" = ใส่ส่วนลดในบิลใบล่าสุดที่เลือก (รายได้หลังลดจริง) · ขาดเกิน 500 = ค้างเป็นหนี้ ห้ามตัด
@@ -20566,6 +20594,10 @@ function lgCutInfo(){
   return {ids:ids, outs:outs, total:total, amt:amt, diff:lgRaR2(total-amt), last:ids[ids.length-1]};
 }
 function lgCutRef(id){ const b=SALE_BILLS.find(x=>x.id===id); return b?(b.webNo||(sbThaiDate(b.dateISO)+(b.billNo?' '+(b.billBook||'-')+'/'+b.billNo:''))):id; }
+function lgCutOwedTxt(k,cutOn){ // 691211d ยอดขาดอยู่บิลไหนจริง (ตัดเงินเข้าบิลเก่าก่อน) — เดิมบอกว่าค้างบิลใบล่าสุดใบเดียว ซึ่งไม่ตรง
+  let left=k.amt; const out=[];
+  k.ids.forEach((id,j)=>{ let o=k.outs[j]; if(cutOn&&j===k.ids.length-1) o=lgRaR2(o-k.diff); const a=Math.max(0,Math.min(o,left)); left=lgRaR2(left-a); const rem=lgRaR2(o-a); if(rem>0.5) out.push(lgCutRef(id)+' ค้าง '+lgMoney(rem)+(a>0.5?'':' (ทั้งบิล)')); });
+  return out.join(' · '); }
 function lgCutCalc(){
   const box=document.getElementById('lgCutBox'); if(!box) return;
   const was=!!(document.getElementById('lgCutChk')||{}).checked, k=lgCutInfo();
@@ -20577,7 +20609,7 @@ function lgCutCalc(){
   if(k.diff<=LG_CUT_MAX){ box.innerHTML=wrap('#e0a800','#fff8e1',`${head}<b style="color:var(--bad)">ขาด ${lgMoney(k.diff)} บาท</b>
       <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-weight:800;cursor:pointer"><input type="checkbox" id="lgCutChk" ${was?'checked':''} style="width:20px;height:20px;flex:none"> ✂️ ลูกค้าตัดเศษ ${lgMoney(k.diff)} บาท → ใส่ส่วนลด "ลูกค้าตัดเศษ" ในบิล ${escA(lgCutRef(k.last))}</label>
       <div class="sub" style="margin:4px 0 0">ตัดเศษได้ไม่เกิน ${fmt(LG_CUT_MAX)} บาทต่อครั้ง (กติกาเจ้าของ) · ไม่ติ๊ก = ส่วนที่ขาดค้างเป็นหนี้ในบิล ${escA(lgCutRef(k.last))}</div>`); return; }
-  box.innerHTML=wrap('#e57373','#fdecea',`${head}<b style="color:var(--bad)">ขาด ${lgMoney(k.diff)} บาท</b><div class="sub" style="margin:4px 0 0">เกินเพดานตัดเศษ ${fmt(LG_CUT_MAX)} บาท — ตัดไม่ได้ · ส่วนที่ขาดจะค้างเป็นหนี้ในบิล ${escA(lgCutRef(k.last))} (ตามเก็บ/แจ้งเจ้าของ)</div>`);
+  box.innerHTML=wrap('#e57373','#fdecea',`${head}<b style="color:var(--bad)">ขาด ${lgMoney(k.diff)} บาท</b><div class="sub" style="margin:4px 0 0">เกินเพดานตัดเศษ ${fmt(LG_CUT_MAX)} บาท — ตัดไม่ได้ · ถ้าลูกค้าค้างจริง กดบันทึกได้เลย — ระบบตัดเงินเข้าบิลเก่าก่อน ส่วนที่ขาดค้างที่: <b>${escA(lgCutOwedTxt(k))}</b></div>`);
 }
 function lgCutApply(saleId,cut){ // ใส่ส่วนลด "ลูกค้าตัดเศษ" ลงบิล (ผูกหลังของบิลนี้เอง) — เหมือนแถวปัดเศษของใบแจ้งพีเอส
   const i=SALE_BILLS.findIndex(x=>x.id===saleId); if(i<0) return false;
@@ -20600,6 +20632,7 @@ function lgCutApply(saleId,cut){ // ใส่ส่วนลด "ลูกค้
 let _lgPayBusy=false;
 async function lgDoPay(custId){
   const c=LG.customers.find(x=>x.id===custId); if(!c) return;
+  try{ lgSlipSumSync(); }catch(e){}
   const amt=parseFloat(($("#lgPayAmt")||{}).value); if(!isFinite(amt)||amt<=0){ toast('ใส่จำนวนเงินก่อน'); return; }
   // 🛡️ 18 ส.ค. 69 กันกดรับเงินซ้ำ: ① กำลังบันทึกอยู่ (อัปโหลดสลิป) ห้ามกดซ้ำ ② ลูกค้า+บิล+ยอด เดียวกันเพิ่งบันทึกภายใน 10 นาที = ซ้ำ (เซิร์ฟเวอร์ก็เช็คซ้ำอีกชั้น)
   if(_lgPayBusy){ toast('⏳ กำลังบันทึกรับเงินรายการก่อนหน้าอยู่ — รอสักครู่'); return; }
@@ -20611,40 +20644,53 @@ async function lgDoPay(custId){
 }
 async function lgDoPay2(custId,c,amt){
   const method=($("#lgPayMethod")||{}).value||'transfer';
-  let acc=String((($("#lgPayAcc")||{}).value)||'');
-  if(method==='transfer'&&(!acc||acc==='CASH')){ toast('🏦 เลือกช่อง "เข้าบัญชี" ก่อน — เงินโอนเข้าบัญชีไหน (ดูจากสลิป)'); try{ $("#lgPayAcc").focus(); }catch(e){} return; }
-  if(method==='cash'&&!acc) acc='CASH';
-  const bal=lgBalance(custId);
-  // 📷 รูปหลักฐาน (ถ้าแนบ) — ย่อ+อัปขึ้นคลาวด์ก่อน แล้วผูก path เข้ากับใบรับเงิน · แนบได้หลายรูป (เก็บคั่น "|" — ของเก่ารูปเดียวเข้ากันได้)
-  let slipPath=null;
-  const fEl=$("#lgPaySlip"), slipFiles=(fEl&&fEl.files)?Array.prototype.slice.call(fEl.files):[];
-  if(!slipFiles.length){ toast('📷 ต้องแนบรูปหลักฐานก่อน (สลิปโอน/รูปเอกสารรับเงิน) — ไม่มีหลักฐาน บันทึกรับเงิน/ปิดบิลไม่ได้ (กติกาเจ้าของ)'); return; }
-  toast('📷 กำลังอัปโหลดรูปหลักฐาน'+(slipFiles.length>1?' ('+slipFiles.length+' รูป)':'')+'...');
-  const slipPaths=[];
-  for(const sf of slipFiles){ try{ slipPaths.push(await lgUploadSlip(sf)); }catch(err){ console.warn('slip',err); } }
-  if(slipPaths.length!==slipFiles.length){ toast('❌ อัปโหลดรูปไม่ครบ ('+slipPaths.length+'/'+slipFiles.length+') — เช็คอินเทอร์เน็ตแล้วลองใหม่ (ต้องมีหลักฐานครบจึงบันทึกได้)'); return; }
-  slipPath=slipPaths.join('|');
-  // 🔎 เทียบยอดจากสลิป (อ่านล่วงหน้าตั้งแต่เลือกไฟล์) กับยอดที่กำลังบันทึก — ไม่ตรงให้คนยืนยัน + เขียนส่วนต่างลงหมายเหตุอัตโนมัติ
-  var _slipDiffNote='';
-  try{
-    const _tgtPay=amt;   // ✂️ 691210b ช่องจำนวนเงินไม่ล็อกแล้ว = เทียบสลิปกับยอดที่พิมพ์
-    let _nums=null; if(window._lgSlipOcr&&window._lgSlipOcr.p){ toast('🔎 กำลังอ่านยอดจากสลิป...'); _nums=await Promise.race([window._lgSlipOcr.p,new Promise(r=>setTimeout(()=>r(null),26000))]); }
-    if(slipAmtMatch(_nums,_tgtPay)===false){
-      const dtx=slipDiffTxt(_nums,_tgtPay);
-      if(!confirm('⚠️ '+(dtx?dtx:'ยอดที่อ่านได้จากสลิป: '+_nums.slice(0,4).map(n=>fmt(n)).join(' / ')+' บาท ไม่ตรงกับยอดที่บันทึก '+fmt(Math.round(_tgtPay))+' บาท')+'\n\nถ้ายืนยันบันทึกต่อ ระบบจะเขียนส่วนต่างลงช่องหมายเหตุให้ — กรุณาพิมพ์เหตุผลกำกับด้วย\nยืนยันบันทึกต่อหรือไม่?')) return;
-      _slipDiffNote=dtx||('ยอดสลิปที่อ่านได้ '+_nums.slice(0,3).map(n=>fmt(n)).join('/')+' ไม่ตรงยอดที่ลง '+fmt(Math.round(_tgtPay)));
-    }
-  }catch(e){ console.warn('slip ocr cmp',e); }
-  try{ const oa=window._lgSlipOcr&&window._lgSlipOcr.acc; // 🏦 สลิปบอกบัญชีอื่น → ถามก่อน
-    if(oa&&method==='transfer'&&oa!==acc&&!confirm('⚠️ ในสลิปเป็นบัญชี '+lgAccLabel(oa)+'\nแต่เลือกไว้ '+lgAccLabel(acc)+'\n\nกด OK = บันทึกตามที่เลือก · กด Cancel = กลับไปแก้')) return; }catch(e){}
-  window._lgSlipOcr=null;
+  // 🧾 691211b สลิปทีละแถว — ตรวจครบก่อนอัปโหลด (ยอด/บัญชี/ซ้ำ/ไม่ตรงรูป/จ่ายบิลบริษัทอื่น)
+  const rows=LG_SLIPS.slice();
+  if(!rows.length){ toast('📷 ต้องแนบรูปหลักฐานก่อน (สลิปโอน/รูปเอกสารรับเงิน) — ไม่มีหลักฐาน บันทึกรับเงิน/ปิดบิลไม่ได้ (กติกาเจ้าของ)'); return; }
+  if(rows.some(s=>s.st==='read')){ toast('🔎 กำลังอ่านสลิป...'); await Promise.race([_lgSlipQ,new Promise(r=>setTimeout(r,26000))]); lgSlipRowsRe(); }
+  const slips=rows.filter(s=>!s.doc), no=s=>rows.indexOf(s)+1;
+  if(method==='transfer'){
+    if(!slips.length){ toast('🏦 รับโอนต้องมีสลิปโอนอย่างน้อย 1 ใบ (รูปที่ติ๊ก "รูปประกอบ" ไม่นับเป็นสลิป)'); return; }
+    const na=slips.find(s=>!(lgSlipAmt(s)>0)); if(na){ toast('💰 ใส่ยอดเงินของสลิปใบที่ '+no(na)+' ก่อน (ดูจากสลิป)'); lgSlipFocus(na,'a'); return; }
+    const nc=slips.find(s=>!s.acc||s.acc==='CASH'); if(nc){ toast('🏦 เลือก "เข้าบัญชี" ของสลิปใบที่ '+no(nc)+' ก่อน — ดูเลขบัญชีปลายทางในสลิป'); lgSlipFocus(nc,'acc'); return; }
+  }
+  const sumS=lgRaR2(slips.reduce((x,s)=>x+(lgSlipAmt(s)||0),0));
+  if(sumS>0&&Math.abs(sumS-amt)>0.5){ toast('⛔ ยอดรับเงิน '+lgMoney(amt)+' ไม่เท่ากับผลรวมสลิป '+lgMoney(sumS)+' — ยอดต้องมาจากสลิป'); return; }
+  // ⛔ สลิปซ้ำ (เลขอ้างอิง/รูปเดียวกัน เคยแนบใบรับเงินอื่นแล้ว หรือแนบซ้ำในรอบนี้)
+  const dupMsg=[];
+  slips.forEach(s=>{ const k=lgSlipCheck(s); if(k.dupIn) dupMsg.push('สลิปใบที่ '+no(s)+' ซ้ำกับใบที่ '+k.dupIn+' ในรอบนี้');
+    if(k.dup.length) dupMsg.push('สลิปใบที่ '+no(s)+' ('+lgMoney(lgSlipAmt(s))+') เคยแนบแล้ว: '+k.dup.map(lgSlipDupTxt).join(' / ')); });
+  let extraNote='';
+  if(dupMsg.length){
+    if(!['owner','admin'].includes(ROLE)){ alert('⛔ บันทึกไม่ได้ — สลิปซ้ำ\n\n'+dupMsg.join('\n')+'\n\nสลิป 1 ใบใช้รับเงินได้ครั้งเดียว · ถ้าลูกค้าโอนก้อนเดียวครอบหลายบิล ให้ติ๊ก "เลือก" ทุกบิลแล้วรับรวดเดียว · ถ้าจำเป็นจริงแจ้งเจ้าของ'); return; }
+    if(!confirm('⚠️ สลิปซ้ำ\n\n'+dupMsg.join('\n')+'\n\n(เจ้าของ/ผู้ดูแล) ยืนยันใช้สลิปนี้ซ้ำ?')) return;
+    extraNote='⚠️ เจ้าของยืนยันใช้สลิปซ้ำ'; }
+  const warns=[];
+  slips.forEach(s=>{ const k=lgSlipCheck(s), n='สลิปใบที่ '+no(s);
+    if(k.amtBad) warns.push(n+': ไม่เจอยอด '+lgMoney(lgSlipAmt(s))+' ในรูป');
+    if(k.billpay&&method==='transfer') warns.push(n+': ดูเหมือนสลิป "จ่ายบิล" ให้บริษัทอื่น ไม่ใช่โอนเข้าบัญชีเรา');
+    if(k.accDiff&&method==='transfer') warns.push(n+': ในรูปเป็นบัญชี '+lgAccLabel(s.accOcr,true)+' แต่เลือก '+lgAccLabel(s.acc,true));
+    if(!s.r&&method==='transfer') warns.push(n+': ไม่มีเลขอ้างอิง'); });
+  if(warns.length&&!confirm('⚠️ ตรวจสลิปก่อนบันทึก\n\n'+warns.join('\n')+'\n\nถ้ายืนยันบันทึกต่อ ระบบจะเขียนเรื่องนี้ลงหมายเหตุให้ — ยืนยัน?')) return;
+  // 📷 อัปโหลดทุกรูป (ย่อก่อน) ตามลำดับแถว
+  toast('📷 กำลังอัปโหลดรูปหลักฐาน'+(rows.length>1?' ('+rows.length+' รูป)':'')+'...');
+  for(const s of rows){ if(s.path) continue; try{ s.path=await lgUploadSlip(s.file); }catch(err){ console.warn('slip',err); } }
+  if(rows.some(s=>!s.path)){ toast('❌ อัปโหลดรูปไม่ครบ ('+rows.filter(s=>s.path).length+'/'+rows.length+') — เช็คอินเทอร์เน็ตแล้วลองใหม่ (ต้องมีหลักฐานครบจึงบันทึกได้)'); return; }
+  const slipPath=rows.map(s=>s.path).join('|');
+  const slipsData=rows.map(s=>{ const o={f:s.path, k:s.doc?'doc':'slip'}; if(!s.doc){ const a=lgSlipAmt(s); if(a>0) o.a=a; if(s.r) o.r=s.r; if(s.d) o.d=s.d; if(s.t) o.t=s.t; o.acc=method==='cash'?'CASH':s.acc; } if(s.h) o.h=s.h; return o; });
+  const grp='g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  let acc='CASH';
+  if(method==='transfer'){ const big=slips.slice().sort((x,y)=>(lgSlipAmt(y)||0)-(lgSlipAmt(x)||0))[0]; acc=big.acc; }
+  const slipRef=slips.filter(s=>lgSlipAmt(s)>0).map(s=>lgMoney(lgSlipAmt(s))+(s.t?' '+s.t:'')).join(' + ');
+  var _slipDiffNote=[slips.length>1&&slipRef?'สลิป '+slips.length+' ใบ: '+slipRef:'', warns.join(' · '), extraNote].filter(Boolean).join(' · ');
+  const SX={slips:slipsData, grp:grp};
   // ☑️ โหมดชำระหลายบิลรวดเดียว (ติ๊กเลือกจากตารางบิลค้าง) — ตัดเต็มยอดค้างของแต่ละบิล ใช้สลิปเดียวกันทุกใบ
   if(lgPaySel.length){
     const k=lgCutInfo();
     if(!k){ toast('บิลที่เลือกไม่มียอดค้างแล้ว'); lgPaySel=[]; renderLgCust(); return; }
     const ids=k.ids, cutOn=k.diff>0.5&&k.diff<=LG_CUT_MAX&&!!(document.getElementById('lgCutChk')||{}).checked;
     if(k.diff<-0.5&&!confirm('ยอดที่กรอก ('+lgMoney(amt)+') มากกว่ายอดรวมของบิลที่เลือก ('+lgMoney(k.total)+')\nระบบจะลงรับเท่ายอดบิล '+lgMoney(k.total)+' — เงินเกิน '+lgMoney(-k.diff)+' บาท ให้แจ้งเจ้าของ (ห้ามใส่เป็นส่วนลดบิลถัดไป)\nดำเนินการต่อ?')) return;
-    if(k.diff>0.5&&!cutOn&&!confirm('รับเงิน '+lgMoney(amt)+' น้อยกว่ายอดบิลที่เลือก '+lgMoney(k.total)+' อยู่ '+lgMoney(k.diff)+' บาท\nส่วนที่ขาดจะค้างเป็นหนี้ในบิล '+lgCutRef(k.last)+(k.diff<=LG_CUT_MAX?'\n(ถ้าลูกค้าตัดเศษ ให้กด Cancel แล้วติ๊ก ✂️ ลูกค้าตัดเศษ)':'')+'\nดำเนินการต่อ?')) return;
+    if(k.diff>0.5&&!cutOn&&!confirm('รับเงิน '+lgMoney(amt)+' น้อยกว่ายอดบิลที่เลือก '+lgMoney(k.total)+' อยู่ '+lgMoney(k.diff)+' บาท\nส่วนที่ขาดจะค้างเป็นหนี้ที่: '+lgCutOwedTxt(k)+(k.diff<=LG_CUT_MAX?'\n(ถ้าลูกค้าตัดเศษ ให้กด Cancel แล้วติ๊ก ✂️ ลูกค้าตัดเศษ)':'')+'\nดำเนินการต่อ?')) return;
     if(cutOn&&!lgCutApply(k.last,k.diff)){ toast('🔒 ใส่ส่วนลดตัดเศษในบิล '+lgCutRef(k.last)+' ไม่ได้ (บิลถูกล็อก) — แจ้งเจ้าของ'); return; }
     const outs=k.outs.slice(); if(cutOn) outs[outs.length-1]=lgRaR2(outs[outs.length-1]-k.diff);
     let left=lgRaR2(Math.min(amt,outs.reduce((s,x)=>s+x,0)));
@@ -20653,9 +20699,9 @@ async function lgDoPay2(custId,c,amt){
     let nPay=0;
     ids.forEach((id,j)=>{ const a=lgRaR2(Math.min(outs[j],left)); if(a<=0.004) return; left=lgRaR2(left-a); nPay++;
       const b=SALE_BILLS.find(x=>x.id===id);
-      lgAddEntryLocal({customer:c, customer_name:c.name, entry_type:'payment', method:method, amount:a, sale_id:id, slip:slipPath, acc:acc,
+      lgAddEntryLocal({customer:c, customer_name:c.name, entry_type:'payment', method:method, amount:a, sale_id:id, slip:slipPath, acc:acc, slips:SX.slips, grp:SX.grp,
         entry_date:dt, responsible:resp, note:(n0?n0+' · ':'')+'โอนรวม '+ids.length+' บิล '+lgMoney(Math.min(amt,k.total))+' · ชำระบิล '+(b?(sbThaiDate(b.dateISO)+(b.billNo?' เล่ม '+(b.billBook||'-')+'/'+b.billNo:'')):id)+(j===ids.length-1?tail:'')+(_slipDiffNote?' · 🔎 '+_slipDiffNote:'')}); });
-    lgPaySel=[];
+    lgPaySel=[]; lgSlipReset();
     toast('✅ บันทึกรับเงิน '+fmt(nPay)+' บิลรวดเดียวแล้ว'+(cutOn?' · ✂️ ตัดเศษ '+lgMoney(k.diff)+' บาท':'')+' — ใบรับเงินออกให้ทุกบิล (พิมพ์ได้จากแท็บเอกสาร)');
     renderLgCust(); return;
   }
@@ -20673,7 +20719,8 @@ async function lgDoPay2(custId,c,amt){
       if(!lgCutApply(saleId,k1.diff)){ toast('🔒 ใส่ส่วนลดตัดเศษในบิลนี้ไม่ได้ (บิลถูกล็อก) — แจ้งเจ้าของ'); return; }
       note=(note?note+' · ':'')+'✂️ ลูกค้าตัดเศษ '+lgMoney(k1.diff)+' บาท (ส่วนลดในบิล)'; } }
   if(_slipDiffNote) note=(note?note+' · ':'')+'🔎 '+_slipDiffNote;   // เขียนส่วนต่างสลิปลงหมายเหตุอัตโนมัติ (Peter 28 ก.ค.)
-  const e=lgAddEntryLocal({customer:c, customer_name:c.name, entry_type:'payment', method:method, amount:amt, sale_id:saleId, slip:slipPath, acc:acc,
+  lgSlipReset();
+  const e=lgAddEntryLocal({customer:c, customer_name:c.name, entry_type:'payment', method:method, amount:amt, sale_id:saleId, slip:slipPath, acc:acc, slips:SX.slips, grp:SX.grp,
     entry_date:($("#lgPayDate")||{}).value||todayISO(), responsible:String((($("#lgPayResp")||{}).value)||'').trim(), note:note});
   toast('บันทึกรับเงินแล้ว ✓ กำลังออกใบรับเงิน…');
   renderLgCust();
@@ -20865,14 +20912,14 @@ function lgPayBillSel(saleId){ // เลือกบิลในฟอร์ม�
   const a=$("#lgPayAmt"); if(!a) return;
   if(!saleId){ return; }
   const out=lgSaleOutstanding(saleId); if(out>0.5) a.value=Math.round(out);
-  lgCutCalc();
+  lgSlipSumSync(); lgCutCalc();
 }
 function lgPaySelTgl(id){ const i=lgPaySel.indexOf(id); if(i>=0) lgPaySel.splice(i,1); else lgPaySel.push(id); lgPaySelRe(); }   // ☑️ ติ๊ก/เอาออก บิลที่จะรับเงินรวดเดียว
 function lgPickSelPay(){ const a=$("#lgPayAmt"); if(a){ try{ a.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} } toast('เลือก '+fmt(lgPaySel.length)+' บิลแล้ว ✓ แนบสลิป เลือกวิธีรับ แล้วกด "บันทึกรับเงิน" ครั้งเดียวจบ'); }
 function lgPickBillPay(saleId,amt){ // ปุ่ม "💸 รับเงินบิลนี้" ในตารางบิลค้าง → เลือกบิล+ใส่ยอด แล้วพาไปที่ฟอร์ม
   if(lgPaySel.length){ lgPaySel=[]; lgPaySelRe(); }   // ออกจากโหมดหลายบิลก่อน (ฟอร์มคนละหน้าตา)
   const s=$("#lgPayBill"); if(s) s.value=saleId;
-  const a=$("#lgPayAmt"); if(a){ a.value=amt; lgCutCalc(); try{ a.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} setTimeout(()=>{ try{ a.focus(); }catch(e){} },350); }
+  const a=$("#lgPayAmt"); if(a){ a.value=amt; lgSlipSumSync(); lgCutCalc(); try{ a.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} setTimeout(()=>{ try{ a.focus(); }catch(e){} },350); }
   toast('เลือกบิลแล้ว ✓ เช็ควิธีรับเงิน แล้วกด "บันทึกรับเงิน"');
 }
 function lgDoDeduct(custId){ // ⛔ ถอดออก 28 ก.ค. 69 — เครดิตหักรอบถัดไปขัดกติกา "ลูกค้าไม่มีเครดิต" (การหักต้องจบในบิลผ่านช่อง "หัก/ลดบิล")
@@ -21054,6 +21101,149 @@ async function lgUploadSlip(file){ // 📷 ย่อรูป (ยาวสุ�
   if(!r||!r.ok) throw new Error('upload '+(r?r.status:'null'));
   return path;
 }
+/* 🧾 691211b สลิปทีละใบในฟอร์มรับเงิน (เจ้าของ 11 ธ.ค. 69 — ตรวจสลิปย้อนหลังเจอ: สลิปเดิมแนบซ้ำ 2 ใบรับ · แนบสลิป "จ่ายบิล CPF" แทนเงินเข้าบริษัท · ยอดที่ลงไม่ตรงสลิป)
+   1 สลิป = 1 แถว: ยอด · วันที่ · เวลา · เลขอ้างอิง · เข้าบัญชี — ระบบอ่านจากรูปให้ก่อน (เสมียนตรวจ/แก้) · ยอดรับเงิน = ผลรวมสลิป
+   ⛔ เลขอ้างอิงหรือรูปเดียวกันเคยแนบใบรับเงินอื่นแล้ว = เสมียนบันทึกไม่ได้ (เจ้าของ/ผู้ดูแลยืนยันข้ามได้)
+   เก็บใน sale_documents.data.slips [{f,a,r,d,t,acc,h,k}] + data.grp (รับเงินรอบเดียวกัน) → ใบสำคัญรับเงินแยก 1 ใบต่อสลิป ตรงสเตทเม้น
+   ใบรับเงิน (RC) ยังออก 1 ใบต่อบิลเหมือนเดิม (เจ้าของ "ออกตามบิลเลย") */
+let LG_SLIPS=[], LG_SLIPS_CUST=null, _lgSlipQ=Promise.resolve(), _lgSlipSeq=0;
+function lgSlipReset(){ LG_SLIPS.forEach(s=>{ try{ URL.revokeObjectURL(s.url); }catch(e){} }); LG_SLIPS=[]; }
+function lgSlipById(id){ return LG_SLIPS.find(s=>s.id===id)||null; }
+function lgSlipAmt(s){ const v=parseFloat(String(s&&s.a==null?'':s.a).replace(/,/g,'')); return isFinite(v)?lgRaR2(v):0; }
+function lgSlipNormRef(r){ return String(r||'').toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1'); }   // O/0 I/1 อ่านสลับกันบ่อย
+function lgSlipMethod(){ return (($("#lgPayMethod")||{}).value)||'transfer'; }
+async function lgSlipHash(file){ try{ if(!(window.crypto&&crypto.subtle)) return '';
+  const buf=await file.arrayBuffer(), h=await crypto.subtle.digest('SHA-256',buf);
+  return Array.from(new Uint8Array(h)).map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,32); }catch(e){ return ''; } }
+function lgSlipPick(inp,custId){
+  const fs=(inp&&inp.files)?Array.prototype.slice.call(inp.files):[]; if(!fs.length) return;
+  if(LG_SLIPS_CUST!==custId){ lgSlipReset(); LG_SLIPS_CUST=custId; }
+  const c=LG.customers.find(x=>x.id===custId)||{}, la=lgAccLast(custId,c.name);
+  fs.forEach(f=>{ const s={id:'sl'+(++_lgSlipSeq), file:f, url:URL.createObjectURL(f), a:'', r:'', d:'', t:'', acc:la||'', accSrc:la?'last':'', st:'read', doc:false, touched:{}, auto:{}};
+    LG_SLIPS.push(s);
+    lgSlipHash(f).then(h=>{ s.h=h; lgSlipChipsRe(s); });
+    _lgSlipQ=_lgSlipQ.then(()=>lgSlipOcrOne(s)).then(()=>lgSlipApplyOcr(s),()=>lgSlipApplyOcr(s)); });
+  try{ inp.value=''; }catch(e){}
+  lgSlipRowsRe();
+}
+function lgSlipParse(txt){ // ตัวอักษรจากรูป → {nums, money, amt, ref, time, date, acc, billpay}
+  txt=String(txt||'');
+  const t2=txt.replace(/\d{1,3}(?:\.\d{3})+\.\d{2}(?!\d)/g,m=>{ const i=m.lastIndexOf('.'); return m.slice(0,i).replace(/\./g,',')+m.slice(i); });
+  const nums=new Set(), money=[];
+  (t2.match(/\d{1,3}(?:,\d{3})+(?:\.\d{2})?|\d+\.\d{2}|\d{3,9}/g)||[]).forEach(tk=>{ const n=parseFloat(tk.replace(/,/g,'')); if(isFinite(n)&&n>=10&&n<100000000){ const v=lgRaR2(n); nums.add(v); if(/[,.]/.test(tk)) money.push(v); } });
+  const amt=money.length?Math.max(...money):null;
+  // เลขอ้างอิง = ตัวอักษร+ตัวเลขยาว 12–32 ตัว มีตัวเลขอย่างน้อย 6 ตัว (ไม่ใช่เลขบัญชี 10 หลัก)
+  let ref=''; (txt.match(/[A-Za-z0-9]{12,32}/g)||[]).forEach(tk=>{ const nd=(tk.match(/\d/g)||[]).length; if(nd<6) return; if(/^\d{10}$/.test(tk)) return; if(/^[A-Za-z]+\d{0,6}$/.test(tk)) return;
+    const sc=tk.length+(/[A-Za-z]/.test(tk)&&/\d/.test(tk)?4:0); if(!ref||sc>ref.sc) ref={v:tk,sc:sc}; });
+  const tm=/\b([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?\b/.exec(txt);   // ':' เท่านั้น — '.' ทำให้ค่าธรรมเนียม 0.00 กลายเป็นเวลา 00:00
+  let date='';
+  { const today=Date.now(), ok=(y,m,d)=>{ if(m<1||m>12||d<1||d>31) return ''; const iso=y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0'); const ms=Date.parse(iso); return (isFinite(ms)&&Math.abs(ms-today)<120*864e5)?iso:''; };
+    const yy=y=>{ y=+y; if(y>=2400) return y-543; if(y>=1900) return y; if(y>=60) return 2500+y-543; return 2000+y; };
+    let m=/\b(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})\b/.exec(txt); if(m) date=ok(yy(m[3]),+m[2],+m[1]);
+    if(!date){ const MM={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+      m=/\b(\d{1,2})\s*(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?,?\s*(\d{2,4})\b/i.exec(txt); if(m) date=ok(yy(m[3]),MM[m[2].toLowerCase()],+m[1]); } }
+  const billpay=/bill\s*pay|biller|\bref\.?\s*[12]\b|comp(?:any)?\.?\s*code|\bCPF\b|จ่ายบิล|ชำระบิล/i.test(txt);
+  return {nums:[...nums], amt:amt, ref:ref?ref.v:'', time:tm?(tm[1].padStart(2,'0')+':'+tm[2]):'', date:date, acc:lgAccFromText(txt), billpay:billpay, len:txt.replace(/\s/g,'').length};
+}
+async function lgSlipOcrOne(s){
+  try{ const T=await ocrLib();
+    const r=await Promise.race([T.recognize(s.file,'eng'), new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),25000))]).catch(()=>null);
+    const txt=r&&r.data&&r.data.text?String(r.data.text):'';
+    if(!txt){ s.st='fail'; return; }
+    const p=lgSlipParse(txt); s.nums=p.nums; s.billpay=p.billpay; s.accOcr=p.acc||''; s.ocrLen=p.len; s.st='ok';
+    if(!s.touched.a&&s.a===''&&p.amt){ s.a=String(p.amt); s.auto.a=1; }
+    if(!s.touched.r&&!s.r&&p.ref){ s.r=p.ref; s.auto.r=1; }
+    if(!s.touched.t&&!s.t&&p.time){ s.t=p.time; s.auto.t=1; }
+    if(!s.touched.d&&!s.d&&p.date){ s.d=p.date; s.auto.d=1; }
+    if(!s.touched.acc&&p.acc){ s.acc=p.acc; s.accSrc='ocr'; }
+  }catch(e){ s.st='fail'; }
+}
+function lgSlipApplyOcr(s){ // ผลอ่านมาแล้ว → ใส่ลงช่องเฉพาะที่ยังไม่ได้แตะ (ไม่วาดทั้งแถวใหม่ กันเคอร์เซอร์หลุดตอนกำลังพิมพ์)
+  if(!document.querySelector('[data-slrow="'+s.id+'"]')) return;
+  ['a','r','t','d','acc'].forEach(k=>{ const el=document.querySelector('[data-sl="'+s.id+':'+k+'"]'); if(!el||el===document.activeElement) return; const v=s[k]==null?'':String(s[k]); if(el.value!==v) el.value=v; });
+  lgSlipChipsRe(s); lgSlipSumSync();
+}
+function lgSlipSet(id,k,v){ const s=lgSlipById(id); if(!s) return;
+  if(k==='doc'){ s.doc=!!v; lgSlipRowsRe(); return; }
+  s[k]=v; s.touched[k]=1; delete s.auto[k]; if(k==='acc') s.accSrc='user';
+  lgSlipChipsRe(s); if(k==='a') lgSlipSumSync();
+  if(k==='r'){ LG_SLIPS.forEach(o=>{ if(o!==s) lgSlipChipsRe(o); }); } }
+function lgSlipDel(id){ const i=LG_SLIPS.findIndex(s=>s.id===id); if(i<0) return; try{ URL.revokeObjectURL(LG_SLIPS[i].url); }catch(e){} LG_SLIPS.splice(i,1); lgSlipRowsRe(); }
+function lgSlipFocus(s,k){ const el=document.querySelector('[data-sl="'+s.id+':'+k+'"]'); if(el){ try{ el.scrollIntoView({behavior:'smooth',block:'center'}); el.focus(); }catch(e){} } }
+function lgSlipZoom(id){ const s=lgSlipById(id); if(!s) return;
+  const ov=document.createElement('div'); ov.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:99999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:12px';
+  ov.innerHTML='<img src="'+s.url+'" style="max-width:100%;max-height:100%;border-radius:8px;background:#fff">'; ov.onclick=()=>ov.remove(); document.body.appendChild(ov); }
+function lgSlipDupOf(s){ // ใบรับเงินอื่นที่เคยใช้สลิปนี้ (เลขอ้างอิงเดียวกัน หรือไฟล์รูปเดียวกัน) — 1 รายการต่อรอบรับเงิน
+  const nr=lgSlipNormRef(s.r); if(nr.length<8&&!s.h) return [];
+  const out=[], seen=new Set();
+  (LG.docs||[]).forEach(d=>{ if(!d||d.voided||d.doc_type!=='receipt'||!d.data||!Array.isArray(d.data.slips)) return;
+    const hit=d.data.slips.some(x=>x&&x.k!=='doc'&&((nr.length>=8&&lgSlipNormRef(x.r)===nr)||(s.h&&x.h&&x.h===s.h)));
+    if(!hit) return; const g=d.data.grp||d.id; if(seen.has(g)) return; seen.add(g); out.push(d); });
+  return out; }
+function lgSlipDupTxt(d){ const bi=lgDocBill(d); return (d.doc_no||'')+' · '+(d.customer_name||'')+(bi.web||bi.no?' · บิล '+(bi.web||bi.no)+(bi.web&&bi.no&&bi.no!==bi.web?' ('+bi.no+')':''):'')+' · '+sbThaiDate(String(d.issued_at||'').slice(0,10)); }
+function lgSlipCheck(s){
+  const a=lgSlipAmt(s), r={dup:[], dupIn:0, amtOk:false, amtBad:false, billpay:false, accDiff:false, noAccOcr:false, person:false};
+  if(s.doc) return r;
+  r.dup=lgSlipDupOf(s);
+  const nr=lgSlipNormRef(s.r), i=LG_SLIPS.indexOf(s);
+  for(let j=0;j<i;j++){ const o=LG_SLIPS[j]; if(o.doc) continue; if((nr.length>=8&&lgSlipNormRef(o.r)===nr)||(s.h&&o.h===s.h)){ r.dupIn=j+1; break; } }
+  if(a>0&&s.nums&&s.nums.length){ r.amtOk=s.nums.some(n=>Math.abs(n-a)<0.005||Math.abs(n-Math.round(a))<0.005); r.amtBad=!r.amtOk; }
+  r.billpay=!!s.billpay;
+  r.accDiff=!!(s.accOcr&&s.acc&&s.acc!==s.accOcr);
+  r.noAccOcr=s.st==='ok'&&!s.accOcr&&(s.ocrLen||0)>20;
+  const ac=lgAccById(s.acc); r.person=!!(ac&&ac.person);
+  return r; }
+function lgSlipChipsHTML(s){
+  const ch=(bg,fg,t)=>'<span style="background:'+bg+';color:'+fg+';border-radius:8px;padding:2px 9px;font-size:12px;font-weight:700">'+t+'</span>';
+  if(s.doc) return ch('#eef1f4','#555','📄 รูปประกอบ — ไม่นับยอด ไม่ใช่สลิป');
+  const k=lgSlipCheck(s), tr=lgSlipMethod()==='transfer', o=[];
+  if(s.st==='read') o.push(ch('#eef1f4','#555','🔎 กำลังอ่านสลิป…'));
+  else if(s.st==='fail') o.push(ch('#eef1f4','#555','🔎 อ่านรูปไม่ได้ — กรอกเองจากสลิป'));
+  if(k.dupIn) o.push(ch('#fdecea','#c0392b','⛔ รูป/เลขอ้างอิงซ้ำกับใบที่ '+k.dupIn));
+  k.dup.forEach(d=>o.push(ch('#fdecea','#c0392b','⛔ สลิปนี้เคยแนบแล้ว: '+escA(lgSlipDupTxt(d)))));
+  if(k.billpay&&tr) o.push(ch('#fdecea','#c0392b','⚠️ ดูเหมือนสลิป "จ่ายบิล" ให้บริษัทอื่น (เช่น CPF) — ไม่ใช่โอนเข้าบัญชีเรา'));
+  if(k.amtOk) o.push(ch('#e6f4ea','#1e7e4f','✓ ยอดตรงกับในรูป'));
+  if(k.amtBad) o.push(ch('#fdecea','#c0392b','⚠️ ไม่เจอยอดนี้ในรูป — ดูให้ตรงสลิป'));
+  if(tr&&k.accDiff) o.push(ch('#fff3e0','#b06000','⚠️ ในรูปเป็นบัญชี '+escA(lgAccLabel(s.accOcr,true))));
+  else if(tr&&s.accSrc==='ocr'&&s.acc) o.push(ch('#e6f4ea','#1e7e4f','🏦 บัญชีอ่านจากรูป ✓'));
+  if(tr&&k.noAccOcr) o.push(ch('#fff3e0','#b06000','❓ ไม่เจอเลขบัญชีบริษัทในรูป — ดูให้แน่ใจว่าโอนเข้าบัญชีเรา'));
+  if(tr&&k.person) o.push(ch('#eef1f4','#555','👤 บัญชีบุคคล'));
+  if(tr&&s.st!=='read'&&!s.r) o.push(ch('#fff3e0','#b06000','เลขอ้างอิงว่าง — พิมพ์จากสลิป'));
+  if(Object.keys(s.auto).length) o.push(ch('#e8f1fb','#26618e','🔎 ระบบกรอกจากรูปให้ — ตรวจให้ตรงสลิปก่อนบันทึก'));
+  return o.join(' '); }
+function lgSlipChipsRe(s){ const el=document.getElementById('lgSlipChip_'+s.id); if(el) el.innerHTML=lgSlipChipsHTML(s);
+  const row=document.querySelector('[data-slrow="'+s.id+'"]'); if(row){ const k=lgSlipCheck(s); row.style.borderColor=(k.dup.length||k.dupIn||(k.billpay&&lgSlipMethod()==='transfer'))?'#e57373':(k.amtBad||k.accDiff)?'#e0a800':'var(--line)'; } }
+function lgSlipRowsHTML(custId){
+  if(custId!==undefined&&LG_SLIPS_CUST!==custId){ lgSlipReset(); LG_SLIPS_CUST=custId; }
+  if(!LG_SLIPS.length) return '';
+  const tr=lgSlipMethod()==='transfer';
+  const f=(s,k,lab,inp)=>`<div class="frow" style="margin:0"><label>${lab}</label>${inp}</div>`;
+  const rows=LG_SLIPS.map((s,i)=>`<div data-slrow="${s.id}" style="border:1.5px solid var(--line);border-radius:10px;padding:8px;margin:6px 0;background:var(--card,#fff)">
+    <div style="display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap">
+      <img src="${s.url}" onclick="lgSlipZoom('${s.id}')" title="แตะเพื่อดูรูปใหญ่" style="width:72px;height:72px;object-fit:cover;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;flex:none">
+      <div style="flex:1;min-width:250px">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:4px"><b>${s.doc?'📄 รูปที่':'🧾 สลิปใบที่'} ${i+1}</b>
+          <label class="hint" style="cursor:pointer;display:inline-flex;gap:4px;align-items:center"><input type="checkbox" ${s.doc?'checked':''} onchange="lgSlipSet('${s.id}','doc',this.checked)" style="width:16px;height:16px;margin:0"> รูปประกอบ (ไม่ใช่สลิป)</label>
+          <button type="button" class="btn ghost sm" style="margin-left:auto;color:var(--bad)" onclick="lgSlipDel('${s.id}')">✕ เอาออก</button></div>
+        ${s.doc?'':`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px">
+          ${f(s,'a','💰 ยอดเงิน',`<input data-sl="${s.id}:a" type="number" step="0.01" class="cin" style="font-weight:800" value="${escA(s.a)}" oninput="lgSlipSet('${s.id}','a',this.value)">`)}
+          ${f(s,'d','วันที่โอน',`<input data-sl="${s.id}:d" type="date" class="cin" value="${escA(s.d)}" onchange="lgSlipSet('${s.id}','d',this.value)">`)}
+          ${f(s,'t','เวลา',`<input data-sl="${s.id}:t" type="time" class="cin" value="${escA(s.t)}" onchange="lgSlipSet('${s.id}','t',this.value)">`)}
+          <div class="frow" style="margin:0;grid-column:span 2"><label>เลขอ้างอิง / เลขที่รายการ</label><input data-sl="${s.id}:r" class="cin" value="${escA(s.r)}" placeholder="ดูในสลิป" oninput="lgSlipSet('${s.id}','r',this.value.trim())"></div>
+          ${tr?`<div class="frow" style="margin:0;grid-column:span 2"><label>🏦 เข้าบัญชี</label><select data-sl="${s.id}:acc" class="cin tl" onchange="lgSlipSet('${s.id}','acc',this.value)">${lgAccOptions(s.acc)}</select></div>`:''}
+        </div>`}
+        <div id="lgSlipChip_${s.id}" style="margin-top:6px;display:flex;gap:5px;flex-wrap:wrap">${lgSlipChipsHTML(s)}</div>
+      </div></div></div>`).join('');
+  return rows+'<div id="lgSlipSum" style="margin-top:4px;font-weight:800"></div>'; }
+function lgSlipRowsRe(){ const el=document.getElementById('lgSlipRows'); if(!el) return; el.innerHTML=lgSlipRowsHTML();
+  LG_SLIPS.forEach(s=>lgSlipChipsRe(s)); lgSlipSumSync(); }
+function lgSlipSumSync(){ // ยอดรับเงิน = ผลรวมสลิป (เมื่อใส่ยอดครบทุกใบ) — ช่องจำนวนเงินล็อก แก้ที่ยอดแต่ละสลิป
+  const am=document.getElementById('lgPayAmt'), hint=document.getElementById('lgPayAmtHint'), box=document.getElementById('lgSlipSum'); if(!am) return;
+  const sl=LG_SLIPS.filter(s=>!s.doc), all=sl.length&&sl.every(s=>lgSlipAmt(s)>0), sum=lgRaR2(sl.reduce((x,s)=>x+lgSlipAmt(s),0));
+  if(all){ am.value=sum; am.readOnly=true; am.style.background='var(--soft)'; if(hint){ hint.textContent='= รวมสลิป '+sl.length+' ใบ (แก้ที่ยอดแต่ละสลิป)'; hint.style.color='var(--ok)'; hint.style.fontWeight='700'; } }
+  else { if(am.readOnly){ am.readOnly=false; am.style.background=''; } if(hint){ hint.textContent=sl.length?'ใส่ยอดสลิปให้ครบทุกใบ':'ใส่ตามสลิปจริง'; hint.style.color=sl.length?'var(--bad)':''; hint.style.fontWeight=sl.length?'700':''; } }
+  if(box) box.innerHTML=sl.length?('รวม '+sl.length+' สลิป = <span style="color:var(--ok)">'+lgMoney(sum)+'</span> บาท'+(all?'':' <span class="hint" style="color:var(--bad)">(ยังใส่ยอดไม่ครบ)</span>')):'';
+  try{ lgCutCalc(); }catch(e){} }
 async function lgViewSlip(path){ // 📷 เปิดดูรูปหลักฐาน (คลังส่วนตัว — ดึงผ่านสิทธิ์ผู้ใช้) · หลายรูปคั่นด้วย "|" โชว์เรียงต่อกัน (27 ก.ค. 69)
   const paths=String(path||'').split('|').map(s=>s.trim()).filter(Boolean);
   if(!paths.length) return;
