@@ -16178,7 +16178,7 @@ function nbFmlTxt(code){ const c=String(code||'').trim(); if(!c||c==='-') return
   return '<b>'+escA(c)+'</b>'+(items.length?'<div class="sub" style="font-size:11px">'+items.map(escA).join(' · ')+'</div>':''); }
 function nbBookHTML(src){
   const B=nbBookData(src), R=B.rows;
-  const noTr=R.filter(r=>!r.o.tr.length).length, noEat=R.filter(r=>!r.o.eat.length&&r.pigs>0).length;
+  const missBox=nbMissBoxHTML(src,R);   // 🗓 691217b วันที่ขาดบันทึก (ถึงเมื่อวาน · เฉพาะวันที่ยังมีหมู)
   const n=v=>v?fmt(v):'';
   const td='style="border:1px solid #d9d2c3;padding:3px 5px;vertical-align:top"', tdn='style="border:1px solid #d9d2c3;padding:3px 5px;vertical-align:top;text-align:right;white-space:nowrap"';
   const tdw=(mn,mx,x)=>'style="border:1px solid #d9d2c3;padding:3px 5px;vertical-align:top;min-width:'+mn+'px;max-width:'+mx+'px'+(x||'')+'"';
@@ -16193,7 +16193,7 @@ function nbBookHTML(src){
       .concat(o.fin.filter(x=>x.med).map(x=>'<span class="sub" style="font-size:11px">🌾 มากับอาหาร '+escA(x.no)+': '+escA(x.med.replace(/\n+/g,' · '))+'</span>')).join('<br>');
     const inj=tr.map(e=>escA(e.inject||'')).filter(Boolean).concat(vx.map(v=>'💉 <b>'+escA(v.name||'วัคซีน')+'</b>'+(v.dose?' เข็ม '+escA(v.dose):'')+(v.ml!=null&&v.ml!==''?' · '+escA(String(v.ml))+' ml/ตัว':'')+(v.pigsN?' · '+fmt(v.pigsN)+' ตัว':''))).join('<br>');
     const note=tr.map(e=>[e.note?escA(e.note):'', e.deathCause?'<span style="color:#8a2f22">⚰️ '+escA(e.deathCause)+'</span>':'', treatFanTxt(e)?'🌀 '+escA(treatFanTxt(e)):''].filter(Boolean).join('<br>')).filter(Boolean).join('<br>');
-    const miss=!tr.length&&!vx.length;
+    const miss=!tr.length&&!vx.length&&r.pigs>0;
     const rbg=miss?' style="background:#fbf7ee"':'';
     return `<tr${rbg}><td ${td}><b>${dd}</b></td><td ${tdn}>${r.age!=null?r.age:''}</td><td ${tdn}>${r.fd>0?r.fd:''}</td>
       <td ${tdn}>${n(o.dead)}</td><td ${tdn}>${n(o.cull)}</td><td ${tdn}>${n(o.sold)}</td><td ${tdn}>${o.move?n(o.move):''}${o.moveIn?'<span style="color:#1e7e4f">+'+fmt(o.moveIn)+'</span>':''}</td>
@@ -16207,7 +16207,8 @@ function nbBookHTML(src){
   <h2 class="page">📒 สมุดหลัง ${escA(title)}</h2>
   <div class="sub">รับเข้า ${B.din?fmtISOThai(B.din):'-'}${B.inN?' · '+fmt(B.inN)+' ตัว':''} · 🩺 ${escA(src.vet||(src.intake&&src.intake.vet)||'-')} · ${fmt(R.length)} วัน${B.live?'':' · ชุดที่ปิดแล้ว'}</div>
   <div class="banner info" style="margin:10px 0">📒 <div>หน้านี้เรียงข้อมูลที่<b>เสมียนและหมอลงในแอพอยู่แล้ว</b> ให้ดูวันละบรรทัดเหมือนสมุด (เก่า→ใหม่) — ดูอย่างเดียว ไม่ต้องกรอกเพิ่ม
-    <br>แถวสีครีม = วันนั้นหมอไม่ได้ลงการรักษา (${fmt(noTr)} วัน)${noEat?' · ไม่ได้ลงกิน '+fmt(noEat)+' วัน':''} · อาหารคงเหลือ = รวมทุกเบอร์ (รับ − กิน) นับตั้งแต่วันแรกของหน้านี้</div></div>
+    <br>แถวสีครีม = วันนั้นหมอไม่ได้ลงการรักษา · อาหารคงเหลือ = รวมทุกเบอร์ (รับ − กิน) นับตั้งแต่วันแรกของหน้านี้</div></div>
+  ${missBox}
   <div class="sub" style="margin:0 0 6px">เปิดมาอยู่ที่วันล่าสุด · เลื่อนขึ้นเพื่อดูวันก่อนๆ <a href="#" onclick="event.preventDefault();nbScroll(0)">⬆ ไปวันรับเข้า</a> · <a href="#" onclick="event.preventDefault();nbScroll(1)">⬇ วันล่าสุด</a></div>
   <div id="nbBookWrap" style="overflow:auto;max-height:78vh;border:1px solid #d9d2c3;border-radius:10px;background:#fffdf7">
   <table style="border-collapse:collapse;font-size:12.5px;min-width:1250px">
@@ -16217,6 +16218,32 @@ function nbBookHTML(src){
     <tbody>${body||'<tr><td colspan="16" class="sub" style="padding:10px">— ยังไม่มีข้อมูล —</td></tr>'}</tbody>
   </table></div>`;
 }
+// 🗓 691217b เจ้าของ 17 ธ.ค. 69: "ขึ้นข้างบนหน่อยว่าขาดบันทึกวันไหนบ้าง ให้เขาส่งข้อมูลให้ฉัน" — นับถึงเมื่อวาน (วันนี้หมออาจยังไม่ได้ลง) เฉพาะวันที่ยังมีหมูในหลัง
+function nbRanges(keys){ const out=[]; let a=null,b=null;
+  const lbl=(x,y)=>{ if(x===y) return isoToThaiDay(x); const tx=isoToThaiDay(x), ty=isoToThaiDay(y); return (x.slice(0,7)===y.slice(0,7))?(String(+x.slice(8,10))+'–'+ty):(tx+' – '+ty); };
+  keys.forEach(k=>{ if(b&&nbAddDay(b,1)===k){ b=k; return; } if(a) out.push(lbl(a,b)); a=b=k; }); if(a) out.push(lbl(a,b)); return out; }
+let NB_MISS_TXT='';
+function nbMissBoxHTML(src,R){
+  const t=todayISO(), act=R.filter(r=>r.pigs>0&&r.k<t);
+  const mTr=act.filter(r=>!r.o.tr.length).map(r=>r.k), mEat=act.filter(r=>!r.o.eat.length).map(r=>r.k);
+  const vet=src.vet||(src.intake&&src.intake.vet)||'';
+  if(!act.length){ NB_MISS_TXT=''; return ''; }
+  if(!mTr.length&&!mEat.length){ NB_MISS_TXT=''; return '<div class="banner" style="margin:0 0 10px;background:#e9f5ee;border-color:#9fd0b5">✅ <div>หมอลง<b>การรักษาและยอดกินครบทุกวัน</b> (ถึงเมื่อวาน)</div></div>'; }
+  const rTr=nbRanges(mTr), rEat=nbRanges(mEat);
+  NB_MISS_TXT='หลัง '+(src.code||'')+(vet?' ('+vet+')':'')+' ยังไม่ได้ลงบันทึกในแอพค่ะ'
+    +(mTr.length?'\n🩺 การรักษา '+mTr.length+' วัน: '+rTr.join(', '):'')
+    +(mEat.length?'\n🍽️ ยอดกิน '+mEat.length+' วัน: '+rEat.join(', '):'')
+    +'\nรบกวนส่งข้อมูลของวันที่ขาดให้ด้วยนะคะ 🙏';
+  const line=(ic,lb,n,rs)=>n?`<div style="margin:3px 0">${ic} <b>${lb} ${fmt(n)} วัน:</b> ${rs.map(escA).join(', ')}</div>`:'';
+  return `<div style="margin:0 0 10px;padding:10px 12px;border:1px solid #e5b96e;background:#fdf6e9;border-radius:11px">
+    <div style="font-weight:800;color:#8a5a12;margin-bottom:4px">🗓 วันที่หมอยังไม่ได้ลงบันทึก <span class="sub" style="font-weight:400">(นับถึงเมื่อวาน · เฉพาะวันที่ยังมีหมู)</span></div>
+    ${line('🩺','การรักษา',mTr.length,rTr)}${line('🍽️','ยอดกิน',mEat.length,rEat)}
+    <button class="btn sm" style="margin-top:7px" onclick="nbCopyMiss()">📋 คัดลอกข้อความส่งหมอ</button>
+  </div>`;
+}
+function nbCopyMiss(){ const txt=NB_MISS_TXT; if(!txt){ toast('ไม่มีวันที่ขาด'); return; } const done=()=>toast('📋 คัดลอกแล้ว — วางในไลน์ส่งหมอได้เลย');
+  try{ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(done,()=>vmCopyFallback(txt,done)); return; } }catch(e){}
+  vmCopyFallback(txt,done); }
 function renderNbBook(k){ const src=NB_REG[k]; if(!src){ toast('ไม่พบข้อมูลหลัง — กลับไปเปิดใหม่อีกครั้ง'); return; }
   histPush('nbbook:'+k,()=>renderNbBook(k));
   const v=$("#view"); if(!v) return; v.innerHTML=nbBookHTML(src); try{ window.scrollTo(0,0); }catch(e){}
