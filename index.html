@@ -6048,9 +6048,9 @@ function millXlsDot(code){ const m=/^([A-Za-z]+)\.?\s*(\d+)$/.exec(String(code||
 function millXlsKg(x){ const v=Math.round((Number(x)||0)*1000)/1000; return String(v); }
 function millXlsTank(r){   // ลงถัง: ช่องถังก่อน → หมายเหตุ "ถังX" → หลังนั้น · มีคำว่าโกดัง ต่อท้าย " โกดัง"
   const tank=String(r.tank||''), note=String(r.note||'');
-  // 691221i: ชื่อถังที่ไม่ใช่แบบปากท่อ (ตัวอักษร 1 ตัว + เลข เช่น A10 / ถัง A3 / F5โกดัง) → ขึ้นตามที่หมอลงตรง ๆ เช่น U1Aถัง9 (เบิกไพร), 2/1 (วันครู3) — ผู้ใช้สั่ง 21 ธ.ค. 69
+  // 691221i: เฉพาะฟาร์มเบิกไพร — ชื่อถังแบบ U1Aถัง9 ขึ้นตามที่ลงตรง ๆ (เดิมอ่านเป็น U.1) · ฟาร์มอื่นเหมือนเดิม — ผู้ใช้สั่ง 21 ธ.ค. 69 "ทำแค่ใบที่ส่งให้"
   const core=tank.replace(/ลง|ถัง|โกดัง|ใหม่|[\s.]/g,'');
-  if(core&&!/^[A-Za-z]\d+$/.test(core)) return tank.trim();
+  if(/เบิกไพร/.test(String(r.farm||''))&&core&&!/^[A-Za-z]\d+$/.test(core)) return tank.trim();
   let m=/([A-Za-z])\s*\.?\s*(\d+)/.exec(tank);
   if(!m){ const n=/ถัง\s*(?:โกดัง)?\s*([A-Za-z])\s*\.?\s*(\d+)/.exec(note); if(n) m=n; }
   const code=m?(m[1].toUpperCase()+'.'+m[2]):millXlsDot(r.house);
