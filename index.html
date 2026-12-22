@@ -1716,7 +1716,7 @@ function vetDeathAlertCheck(){
    ไม่ยอมดึงเวอร์ชันใหม่จากเซิร์ฟเวอร์ → เคยทำให้เขียนข้อมูลลงเซิร์ฟเวอร์เก่าหลังย้ายบ้าน
    → แอปเช็ค version.json (ข้ามแคชด้วย no-store + ?t=) ทุก 5 นาที + ตอนกลับมาเปิดจอ
      เจอ build ใหม่ → เซฟของค้าง แล้วรีโหลดด้วย ?v=<build> ใหม่ (query เปลี่ยน = เบราว์เซอร์ต้องดึงของจริง) */
-const APP_BUILD='691222b';
+const APP_BUILD='691222c';
 /* ── 📷 qrcode-generator (c) Kazuhiko Arase — MIT License (https://github.com/kazuhikoarase/qrcode-generator) — ฝังไว้ในไฟล์เพื่อสร้าง QR แม่รายตัวแบบไม่พึ่งเน็ตภายนอก ── */
 var qrcode=function(){function i(t,r){function a(t,r){g=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(l=4*u+17),e(0,0),e(l-7,0),e(0,l-7),i(),o(),v(t,r),7<=u&&h(t),null==n&&(n=w(u,f,c)),d(n,r)}var u=t,f=y[r],g=null,l=0,n=null,c=[],s={},e=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||l<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||l<=r+n||(g[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},o=function(){for(var t=8;t<l-8;t+=1)null==g[t][6]&&(g[t][6]=t%2==0);for(var r=8;r<l-8;r+=1)null==g[6][r]&&(g[6][r]=r%2==0)},i=function(){for(var t=B.getPatternPosition(u),r=0;r<t.length;r+=1)for(var e=0;e<t.length;e+=1){var n=t[r],o=t[e];if(null==g[n][o])for(var i=-2;i<=2;i+=1)for(var a=-2;a<=2;a+=1)g[n+i][o+a]=-2==i||2==i||-2==a||2==a||0==i&&0==a}},h=function(t){for(var r=B.getBCHTypeNumber(u),e=0;e<18;e+=1){var n=!t&&1==(r>>e&1);g[Math.floor(e/3)][e%3+l-8-3]=n}for(e=0;e<18;e+=1){n=!t&&1==(r>>e&1);g[e%3+l-8-3][Math.floor(e/3)]=n}},v=function(t,r){for(var e=f<<3|r,n=B.getBCHTypeInfo(e),o=0;o<15;o+=1){var i=!t&&1==(n>>o&1);o<6?g[o][8]=i:o<8?g[o+1][8]=i:g[l-15+o][8]=i}for(o=0;o<15;o+=1){i=!t&&1==(n>>o&1);o<8?g[8][l-o-1]=i:o<9?g[8][15-o-1+1]=i:g[8][15-o-1]=i}g[l-8][8]=!t},d=function(t,r){for(var e=-1,n=l-1,o=7,i=0,a=B.getMaskFunction(r),u=l-1;0<u;u-=2)for(6==u&&(u-=1);;){for(var f=0;f<2;f+=1)if(null==g[n][u-f]){var c=!1;i<t.length&&(c=1==(t[i]>>>o&1)),a(n,u-f)&&(c=!c),g[n][u-f]=c,-1==(o-=1)&&(i+=1,o=7)}if((n+=e)<0||l<=n){n-=e,e=-e;break}}},w=function(t,r,e){for(var n=b.getRSBlocks(t,r),o=M(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=C(i[u],l.getLength()-1).mod(l);a[u]=new Array(l.getLength()-1);for(g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=0<=s?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};s.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=x(t);break;case"Alphanumeric":e=m(t);break;case"Byte":e=L(t);break;case"Kanji":e=D(t);break;default:throw"mode:"+r}c.push(e),n=null},s.isDark=function(t,r){if(t<0||l<=t||r<0||l<=r)throw t+","+r;return g[t][r]},s.getModuleCount=function(){return l},s.make=function(){if(u<1){for(var t=1;t<40;t++){for(var r=b.getRSBlocks(t,f),e=M(),n=0;n<c.length;n++){var o=c[n];e.put(o.getMode(),4),e.put(o.getLength(),B.getLengthInBits(o.getMode(),t)),o.write(e)}var i=0;for(n=0;n<r.length;n++)i+=r[n].dataCount;if(e.getLengthInBits()<=8*i)break}u=t}a(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){a(!0,e);var n=B.getLostPoint(s);(0==e||n<t)&&(t=n,r=e)}return r}())},s.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<s.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<s.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=s.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},s.createSvgTag=function(t,r,e,n){var o={};"object"==typeof t&&(t=(o=t).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,f,c=s.getModuleCount()*t+2*r,g="";for(f="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",g+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',g+=o.scalable?"":' width="'+c+'px" height="'+c+'px"',g+=' viewBox="0 0 '+c+" "+c+'" ',g+=' preserveAspectRatio="xMinYMin meet"',g+=n.text||e.text?' role="img" aria-labelledby="'+p([n.id,e.id].join(" ").trim())+'"':"",g+=">",g+=n.text?'<title id="'+p(n.id)+'">'+p(n.text)+"</title>":"",g+=e.text?'<description id="'+p(e.id)+'">'+p(e.text)+"</description>":"",g+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',g+='<path d="',a=0;a<s.getModuleCount();a+=1)for(u=a*t+r,i=0;i<s.getModuleCount();i+=1)s.isDark(a,i)&&(g+="M"+(i*t+r)+","+u+f);return g+='" stroke="transparent" fill="black"/>',g+="</svg>"},s.createDataURL=function(o,t){o=o||2,t=void 0===t?4*o:t;var r=s.getModuleCount()*o+2*t,i=t,a=r-t;return I(r,r,function(t,r){if(i<=t&&t<a&&i<=r&&r<a){var e=Math.floor((t-i)/o),n=Math.floor((r-i)/o);return s.isDark(n,e)?0:1}return 1})},s.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=s.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=s.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=p(e),o+='"'),o+="/>"};var p=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return s.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*s.getModuleCount()+2*t,u=t,f=a-t,c={"██":"█","█ ":"▀"," █":"▄","  ":" "},g={"██":"▀","█ ":"▀"," █":" ","  ":" "},l="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<f&&u<=r&&r<f&&s.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<f&&u<=r+1&&r+1<f&&s.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",l+=t<1&&f<=r+1?g[i]:c[i];l+="\n"}return a%2&&0<t?l.substring(0,l.length-a-1)+Array(1+a).join("▀"):l.substring(0,l.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=s.getModuleCount()*t+2*r,u=r,f=a-r,c=Array(t+1).join("██"),g=Array(t+1).join("  "),l="",h="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),h="",n=0;n<a;n+=1)i=1,u<=n&&n<f&&u<=e&&e<f&&s.isDark(o,Math.floor((n-u)/t))&&(i=0),h+=i?c:g;for(o=0;o<t;o+=1)l+=h+"\n"}return l.substring(0,l.length-1)},s.renderTo2dContext=function(t,r){r=r||2;for(var e=s.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=s.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},s}i.stringToBytes=(i.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,i.createStringToBytes=function(u,f){var i=function(){function t(){var t=r.read();if(-1==t)throw"eof";return t}for(var r=S(u),e=0,n={};;){var o=r.read();if(-1==o)break;var i=t(),a=t()<<8|t();n[String.fromCharCode(o<<8|i)]=a,e+=1}if(e!=f)throw e+" != "+f;return n}(),a="?".charCodeAt(0);return function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);if(n<128)r.push(n);else{var o=i[t.charAt(e)];"number"==typeof o?(255&o)==o?r.push(o):(r.push(o>>>8),r.push(255&o)):r.push(a)}}return r}};var r,t,a=1,u=2,o=4,f=8,y={L:1,M:0,Q:3,H:2},e=0,n=1,c=2,g=3,l=4,h=5,s=6,v=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],(t={}).getBCHTypeInfo=function(t){for(var r=t<<10;0<=d(r)-d(1335);)r^=1335<<d(r)-d(1335);return 21522^(t<<10|r)},t.getBCHTypeNumber=function(t){for(var r=t<<12;0<=d(r)-d(7973);)r^=7973<<d(r)-d(7973);return t<<12|r},t.getPatternPosition=function(t){return r[t-1]},t.getMaskFunction=function(t){switch(t){case e:return function(t,r){return(t+r)%2==0};case n:return function(t,r){return t%2==0};case c:return function(t,r){return r%3==0};case g:return function(t,r){return(t+r)%3==0};case l:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case h:return function(t,r){return t*r%2+t*r%3==0};case s:return function(t,r){return(t*r%2+t*r%3)%2==0};case v:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},t.getErrorCorrectPolynomial=function(t){for(var r=C([1],0),e=0;e<t;e+=1)r=r.multiply(C([1,w.gexp(e)],0));return r},t.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case o:case f:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case o:return 16;case f:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case o:return 16;case f:return 12;default:throw"mode:"+t}}},t.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);5<i&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},t);function d(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r}var w=function(){for(var r=new Array(256),e=new Array(256),t=0;t<8;t+=1)r[t]=1<<t;for(t=8;t<256;t+=1)r[t]=r[t-4]^r[t-5]^r[t-6]^r[t-8];for(t=0;t<255;t+=1)e[r[t]]=t;var n={glog:function(t){if(t<1)throw"glog("+t+")";return e[t]},gexp:function(t){for(;t<0;)t+=255;for(;256<=t;)t-=255;return r[t]}};return n}();function C(n,o){if(void 0===n.length)throw n.length+"/"+o;var r=function(){for(var t=0;t<n.length&&0==n[t];)t+=1;for(var r=new Array(n.length-t+o),e=0;e<n.length-t;e+=1)r[e]=n[e+t];return r}(),i={getAt:function(t){return r[t]},getLength:function(){return r.length},multiply:function(t){for(var r=new Array(i.getLength()+t.getLength()-1),e=0;e<i.getLength();e+=1)for(var n=0;n<t.getLength();n+=1)r[e+n]^=w.gexp(w.glog(i.getAt(e))+w.glog(t.getAt(n)));return C(r,0)},mod:function(t){if(i.getLength()-t.getLength()<0)return i;for(var r=w.glog(i.getAt(0))-w.glog(t.getAt(0)),e=new Array(i.getLength()),n=0;n<i.getLength();n+=1)e[n]=i.getAt(n);for(n=0;n<t.getLength();n+=1)e[n]^=w.gexp(w.glog(t.getAt(n))+r);return C(e,0).mod(t)}};return i}function p(){var e=[],o={writeByte:function(t){e.push(255&t)},writeShort:function(t){o.writeByte(t),o.writeByte(t>>>8)},writeBytes:function(t,r,e){r=r||0,e=e||t.length;for(var n=0;n<e;n+=1)o.writeByte(t[n+r])},writeString:function(t){for(var r=0;r<t.length;r+=1)o.writeByte(t.charCodeAt(r))},toByteArray:function(){return e},toString:function(){var t="";t+="[";for(var r=0;r<e.length;r+=1)0<r&&(t+=","),t+=e[r];return t+="]"}};return o}var k,A,b=(k=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],(A={}).getRSBlocks=function(t,r){var e=function(t,r){switch(r){case y.L:return k[4*(t-1)+0];case y.M:return k[4*(t-1)+1];case y.Q:return k[4*(t-1)+2];case y.H:return k[4*(t-1)+3];default:return}}(t,r);if(void 0===e)throw"bad rs block @ typeNumber:"+t+"/errorCorrectionLevel:"+r;for(var n,o,i=e.length/3,a=[],u=0;u<i;u+=1)for(var f=e[3*u+0],c=e[3*u+1],g=e[3*u+2],l=0;l<f;l+=1)a.push((n=g,o=void 0,(o={}).totalCount=c,o.dataCount=n,o));return a},A),M=function(){var e=[],n=0,o={getBuffer:function(){return e},getAt:function(t){var r=Math.floor(t/8);return 1==(e[r]>>>7-t%8&1)},put:function(t,r){for(var e=0;e<r;e+=1)o.putBit(1==(t>>>r-e-1&1))},getLengthInBits:function(){return n},putBit:function(t){var r=Math.floor(n/8);e.length<=r&&e.push(0),t&&(e[r]|=128>>>n%8),n+=1}};return o},x=function(t){var r=a,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+2<r.length;)t.put(o(r.substring(e,e+3)),10),e+=3;e<r.length&&(r.length-e==1?t.put(o(r.substring(e,e+1)),4):r.length-e==2&&t.put(o(r.substring(e,e+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return e},m=function(t){var r=u,n=t,e={getMode:function(){return r},getLength:function(t){return n.length},write:function(t){for(var r=n,e=0;e+1<r.length;)t.put(45*o(r.charAt(e))+o(r.charAt(e+1)),11),e+=2;e<r.length&&t.put(o(r.charAt(e)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return e},L=function(t){var r=o,e=i.stringToBytes(t),n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=0;r<e.length;r+=1)t.put(e[r],8)}};return n},D=function(t){var r=f,e=i.stringToBytesFuncs.SJIS;if(!e)throw"sjis not supported.";!function(){var t=e("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=e(t),n={getMode:function(){return r},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return n},S=function(t){var e=t,n=0,o=0,i=0,r={read:function(){for(;i<8;){if(n>=e.length){if(0==i)return-1;throw"unexpected end of file./"+i}var t=e.charAt(n);if(n+=1,"="==t)return i=0,-1;t.match(/^\s$/)||(o=o<<6|a(t.charCodeAt(0)),i+=6)}var r=o>>>i-8&255;return i-=8,r}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return r},I=function(t,r,e){for(var n=function(t,r){var n=t,o=r,l=new Array(t*r),e={setPixel:function(t,r,e){l[r*n+t]=e},write:function(t){t.writeString("GIF87a"),t.writeShort(n),t.writeShort(o),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(n),t.writeShort(o),t.writeByte(0);var r=i(2);t.writeByte(2);for(var e=0;255<r.length-e;)t.writeByte(255),t.writeBytes(r,e,255),e+=255;t.writeByte(r.length-e),t.writeBytes(r,e,r.length-e),t.writeByte(0),t.writeString(";")}},i=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,o=h(),i=0;i<r;i+=1)o.add(String.fromCharCode(i));o.add(String.fromCharCode(r)),o.add(String.fromCharCode(e));var a=p(),u=function(t){var e=t,n=0,o=0,r={write:function(t,r){if(t>>>r!=0)throw"length over";for(;8<=n+r;)e.writeByte(255&(t<<n|o)),r-=8-n,t>>>=8-n,n=o=0;o|=t<<n,n+=r},flush:function(){0<n&&e.writeByte(o)}};return r}(a);u.write(r,n);var f=0,c=String.fromCharCode(l[f]);for(f+=1;f<l.length;){var g=String.fromCharCode(l[f]);f+=1,o.contains(c+g)?c+=g:(u.write(o.indexOf(c),n),o.size()<4095&&(o.size()==1<<n&&(n+=1),o.add(c+g)),c=g)}return u.write(o.indexOf(c),n),u.write(e,n),u.flush(),a.toByteArray()},h=function(){var r={},e=0,n={add:function(t){if(n.contains(t))throw"dup key:"+t;r[t]=e,e+=1},size:function(){return e},indexOf:function(t){return r[t]},contains:function(t){return void 0!==r[t]}};return n};return e}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=p();n.write(a);for(var u=function(){function e(t){a+=String.fromCharCode(r(63&t))}var n=0,o=0,i=0,a="",t={},r=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return t.writeByte=function(t){for(n=n<<8|255&t,o+=8,i+=1;6<=o;)e(n>>>o-6),o-=6},t.flush=function(){if(0<o&&(e(n<<6-o),o=n=0),i%3!=0)for(var t=3-i%3,r=0;r<t;r+=1)a+="="},t.toString=function(){return a},t}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return i}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||57344<=n?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 /* ── จบ qrcode-generator ── */
@@ -2431,7 +2431,8 @@ function applyConfigAll(m){
   try{ ['formulas','catalog','farms','vets'].forEach(k=>{ if(m[k]!==undefined) _cfgBase[k]=JSON.stringify(k==='formulas'?MEDFORMULAS:k==='catalog'?REQ_DATA:k==='farms'?FARMS:VETS); }); }catch(e){}   // 🛡️ 690907d: จำภาพหลัง apply (catalog ผ่าน sortCatalog แล้ว จะได้เทียบกับของในเครื่องแบบเดียวกัน)
   if(Array.isArray(m.kb)&&!_dirtyKb) KB_CLOUD=m.kb;   // 📚 คู่มือหมอ — บทความที่เจ้าของเขียน/แก้ในแอป (ไม่ทับของที่เพิ่งแก้ในเครื่องนี้ที่ยังส่งไม่ถึงเซิร์ฟเวอร์)
   if(m.stock&&typeof m.stock==='object') pfSpan('stock_merge',()=>stockMergeInto(m.stock));   // คืนคลัง/สต็อกต่อฟาร์ม (v2 config) — ผสาน ไม่ทับของที่ค้างส่ง
-  if(m.millstock&&typeof m.millstock==='object'){ try{ msApplyCloud(m.millstock); }catch(e){} }   // 📦 คลังวัตถุดิบโรงงานผสมอาหาร (690830d)
+  if(m.millstock&&typeof m.millstock==='object'){ try{ msApplyCloud(m.millstock); }catch(e){} }
+  if(m.millprice&&typeof m.millprice==='object'){ try{ dnApplyPrice(m.millprice); }catch(e){} }   // 💰 691222c ราคาขายของโรงงาน   // 📦 คลังวัตถุดิบโรงงานผสมอาหาร (690830d)
 }
 async function pushAllHousesV2(){ for(const h of HOUSES){ await saveHouseSection(h,'core'); await saveHouseSection(h,'clerk'); await saveHouseSection(h,'vet'); } }
 /* 🧯 691113a — กันโหลดข้อมูลกลางซ้อนในเครื่องเดียว: ถ้ากำลังโหลดอยู่ (บูต/ล็อกอิน/🔄/แถบข้อมูลใหม่/ลองใหม่ทุก 30 วิ) ให้รอผลของรอบที่วิ่งอยู่แทนการยิงก้อน ~30 MB ซ้ำ
@@ -5343,7 +5344,7 @@ function millKgOf(r){ const q=Number(r&&r.qty)||0; if(String((r&&r.unit)||'')!==
 function millStHTML(r){
   const st=millStOf(r);
   if(st==='recv') return feedReqStatusHTML(r);
-  if(st==='sent') return '<span style="background:#e8f0fb;color:#2b5fa8;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap">🚛 ส่งแล้ว'+(r.mlSentDate?' '+escA(r.mlSentDate):'')+(Number(r.mlSentKg)>0?' · '+fmt(Number(r.mlSentKg))+' กก.':'')+'</span><div class="sub" style="font-size:11px">รอฟาร์มลงรับของ'+(r.mlSentBy?' · '+escA(r.mlSentBy):'')+(r.mlTruck?' · 🚛 '+escA(r.mlTruck):'')+'</div>';
+  if(st==='sent') return '<span style="background:#e8f0fb;color:#2b5fa8;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap">🚛 ส่งแล้ว'+(r.mlSentDate?' '+escA(r.mlSentDate):'')+(Number(r.mlSentKg)>0?' · '+fmt(Number(r.mlSentKg))+' กก.':'')+'</span><div class="sub" style="font-size:11px">รอฟาร์มลงรับของ'+(r.mlSentBy?' · '+escA(r.mlSentBy):'')+(r.mlTruck?' · 🚛 '+escA(r.mlTruck):'')+(r.mlTankNo?' · ถัง '+escA(r.mlTankNo):'')+(r.mlDn&&dnCanSee()?' · 📄 '+escA(r.mlDn):'')+'</div>';
   if(st==='ack') return '<span style="background:#f0ebfa;color:#6a48b0;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap">🏭 กำลังผลิต</span>'+(r.mlAckBy?'<div class="sub" style="font-size:11px">'+escA(r.mlAckBy)+(reqTimeStr({ts:r.mlAckTs})?' · '+reqTimeStr({ts:r.mlAckTs})+' น.':'')+'</div>':'');
   return '<span style="background:#fdf3e0;color:#b7791f;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:700;white-space:nowrap">🆕 ออเดอร์ใหม่</span>';
 }
@@ -5395,22 +5396,25 @@ function renderMillOrders(){
       </div>
       ${millXlsBoxHTML(all,farmOpts,canEdit)}
     </div>
+    ${dnListHTML()}${dnPriceCardHTML(all,canEdit)}
     ${(rows.length||dels.length)? [...new Set(farmOpts.concat(dels.map(r=>r.farm)))].map(f=>{
       const fRows=rows.filter(r=>r.farm===f), fDels=dels.filter(r=>r.farm===f).sort((a,b)=>(b._del.ts||0)-(a._del.ts||0)); if(!fRows.length&&!fDels.length) return '';
-      const delRows=fDels.map(r=>`<tr style="color:#999;background:#fafafa"><td><b style="text-decoration:line-through">${escA(r.date||'-')}</b></td><td>${reqTimeCell(r)}</td><td>${escA(r.by||r.hvet||'-')}</td><td style="text-decoration:line-through"><b>${escA(r.house)}</b></td><td style="text-decoration:line-through"><b>${escA(r.feedNo||'-')}</b></td><td>${r.formula?escA(r.formula):'-'}</td><td class="num" style="text-decoration:line-through">${fmt(Number(r.qty)||0)} <span class="sub">${escA(r.unit||'')}</span></td><td class="num">-</td><td>${r.tank?escA(r.tank):'-'}</td><td>${escA(r.note||'-')}</td><td>${feedDelStHTML(r)}</td>${canEdit?'<td></td>':''}</tr>`).join('');
+      const delRows=fDels.map(r=>`<tr style="color:#999;background:#fafafa">${canEdit?'<td></td>':''}<td><b style="text-decoration:line-through">${escA(r.date||'-')}</b></td><td>${reqTimeCell(r)}</td><td>${escA(r.by||r.hvet||'-')}</td><td style="text-decoration:line-through"><b>${escA(r.house)}</b></td><td style="text-decoration:line-through"><b>${escA(r.feedNo||'-')}</b></td><td>${r.formula?escA(r.formula):'-'}</td><td class="num" style="text-decoration:line-through">${fmt(Number(r.qty)||0)} <span class="sub">${escA(r.unit||'')}</span></td><td class="num">-</td><td>${r.tank?escA(r.tank):'-'}</td><td>${escA(r.note||'-')}</td><td>${feedDelStHTML(r)}</td>${canEdit?'<td></td>':''}</tr>`).join('');
       return `<div class="card">
         <h3>🏭 ${escA(f)} <span class="more">${fmt(fRows.length)} รายการ${fDels.length?' · ✖ ยกเลิก '+fmt(fDels.length):''}</span></h3>
+        ${canEdit?dnBarHTML(f):''}
         <div style="overflow-x:auto"><table>
-          <thead><tr><th>📅 วันสั่ง</th><th>⏱</th><th>หมอที่สั่ง</th><th>หลัง</th><th>เบอร์</th><th>ยาสูตร</th><th class="num">จำนวน</th><th class="num">≈กก.</th><th>🛢️ ถัง</th><th>หมายเหตุ</th><th>สถานะ</th>${canEdit?'<th></th>':''}</tr></thead>
+          <thead><tr>${canEdit?'<th title="ติ๊กหลังที่ขึ้นรถเที่ยวเดียวกัน">🚚</th>':''}<th>📅 วันสั่ง</th><th>⏱</th><th>หมอที่สั่ง</th><th>หลัง</th><th>เบอร์</th><th>ยาสูตร</th><th class="num">จำนวน</th><th class="num">≈กก.</th><th>🛢️ ถัง</th><th>หมายเหตุ</th><th>สถานะ</th>${canEdit?'<th></th>':''}</tr></thead>
           <tbody>${fRows.map(r=>{
             const st=millStOf(r), est=millKgOf(r);
             let act='';
             if(canEdit){
               if(st==='new') act=`<button class="btn sm" onclick="millAck(${r.hid},'${escA(r._id)}')">✅ รับออเดอร์</button>`;
-              else if(st==='ack') act=`<button class="btn sm" onclick="millSendTgl('${escA(r._id)}')">🚚 ลงส่งของ</button> <button class="btn ghost sm" title="ถอนรับออเดอร์" onclick="millUndo(${r.hid},'${escA(r._id)}')">↩️</button>`;
-              else if(st==='sent') act=`<button class="btn ghost sm" title="ถอนการส่ง (ลงผิด)" onclick="millUndo(${r.hid},'${escA(r._id)}')">↩️ ถอน</button>`;
+              else if(st==='ack') act=`<button class="btn ghost sm" title="ถอนรับออเดอร์" onclick="millUndo(${r.hid},'${escA(r._id)}')">↩️</button>`;   // 🚚 691222c ลงส่งของ = ติ๊ก ☑️ แล้วออกใบส่ง (ไม่ตัดยาคลัง)
+              else if(st==='sent') act=r.mlDn?`<button class="btn ghost sm" title="ดูใบส่ง (ยกเลิกทั้งใบที่รายการใบส่งด้านบน)" onclick="dnViewNo('${escA(r.mlDn)}')">📄 ${escA(r.mlDn)}</button>`:`<button class="btn ghost sm" title="ถอนการส่ง (ลงผิด)" onclick="millUndo(${r.hid},'${escA(r._id)}')">↩️ ถอน</button>`;
             }
-            const main=`<tr>
+            const ck=canEdit?((st==='new'||st==='ack')?`<td><input type="checkbox" style="width:20px;height:20px" ${millSel[r._id]?'checked':''} onchange="dnTick('${escA(r._id)}',this.checked)"></td>`:'<td></td>'):'';
+            const main=`<tr${millSel[r._id]?' style="background:#eef4fc"':''}>${ck}
               <td><b>${escA(r.date||'-')}</b></td><td>${reqTimeCell(r)}</td>
               <td>${escA(r.by||r.hvet||'-')}</td><td><b>${escA(r.house)}</b></td>
               <td><b>${escA(r.feedNo||'-')}</b></td><td>${r.formula?'<b>'+escA(r.formula)+'</b>':'-'}${addMedCellHTML(r)}</td>
@@ -5420,7 +5424,7 @@ function renderMillOrders(){
               <td>${millStHTML(r)}</td>${canEdit?'<td style="white-space:nowrap">'+act+'</td>':''}
             </tr>`;
             if(_millSendOpen!==r._id||st!=='ack'||!canEdit) return main;
-            return main+`<tr><td colspan="${canEdit?12:11}" style="background:var(--soft)">
+            return main+`<tr><td colspan="${canEdit?13:11}" style="background:var(--soft)">
               <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;padding:4px 2px">
                 <div><label style="font-size:12px;font-weight:700">🚚 ส่งจริง (กก.)</label><br><input id="mlKg_${escA(r._id)}" class="cin" type="number" value="${est||''}" style="max-width:120px"></div>
                 <div><label style="font-size:12px;font-weight:700">ทะเบียนรถ/คนขับ <span class="hint">(ถ้ามี)</span></label><br><input id="mlTruck_${escA(r._id)}" class="cin" style="max-width:170px" placeholder="เช่น 82-1234"></div>
@@ -5504,6 +5508,7 @@ async function millSendSave(hid,reqId){
   millRe();
 }
 async function millUndo(hid,reqId){
+  { const h0=HOUSES.find(x=>x&&x.id===hid); const r0=h0&&(h0.feedReqs||[]).find(x=>x&&x._id===reqId); if(r0&&r0.mlDn){ toast('ใบนี้อยู่ในใบส่ง '+r0.mlDn+' — ยกเลิกทั้งใบที่ 📄 รายการใบส่ง'); return; } }   // 691222c
   if(!millCanEdit()){ toast('บัญชีนี้ดูได้อย่างเดียว'); return; }
   const h=HOUSES.find(x=>x&&x.id===hid); const r=h&&(h.feedReqs||[]).find(x=>x&&x._id===reqId);
   if(!r){ toast('ไม่พบใบสั่ง — กด 🔄 แล้วลองใหม่'); return; }
@@ -6055,6 +6060,283 @@ async function millAckList(list,f,d){
   } finally{ _millBusy=false; }
   millRe();
 }
+/* ══════════ 📄 691222c ใบส่งอาหาร (ช่วงที่ 1 — ผู้ใช้สั่ง 22 ธ.ค. 69 · แบบตามใบกระดาษ เล่ม 691 เลขที่ 34506)
+   โรงงานติ๊กหลังที่ขึ้นรถเที่ยวเดียวกัน (ฟาร์มเดียว) → ใส่ กก.ชั่งจริง / เลขถังบนรถ / ราคา → RPC mill_dn_create ออกเลข DNyy-0001 + ลงส่งของทุกหลังในใบ
+   ใบ A4 แบ่งครึ่ง ต้นฉบับ/สำเนา (ราคาทั้ง 2 ส่วน) + รูปส่งไลน์ · ยังไม่ตัดยาจากคลังโรงงาน (คลังยังไม่กระทบยอด — ผู้ใช้สั่ง)
+   ราคา = ราคาของโรงงาน (app_config 'millprice' · RPC save_millprice) เห็นเฉพาะโรงงาน/เจ้าของ/ผู้ดูแล — หมอไม่เห็น ══════════ */
+const DN_CO={name:'บริษัท เอสเจเอฟ ฟาร์ม จำกัด (สำนักงานใหญ่)',addr:'56/2 ม.5 ต.เบิกไพร อ.จอมบึง จ.ราชบุรี  โทร. 061-5609666',tax:'เลขผู้เสียภาษี 0 1055 39013 60 2'};
+let MILLPRICE={rev:0,rows:{}}, DNOTES=null, _dnLoading=false, millSel={}, _dnPriceOpen=false, _dnLocalSeq=0;
+function dnCanSee(){ return ROLE==='mill'||ROLE==='owner'||ROLE==='admin'; }
+function dnOnline(){ const c=CONFIG.supabase; return !!(c&&c.enabled&&c.backend==='v2'&&c.url); }
+function dnApplyPrice(doc){ if(!doc||typeof doc!=='object') return; const rev=Number(doc.rev)||0; if(rev>=(MILLPRICE.rev||0)) MILLPRICE={rev:rev,rows:(doc.rows&&typeof doc.rows==='object')?doc.rows:{}}; }
+function dnISO(d){ const p=x=>String(x).padStart(2,'0'); return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
+function dnTodayISO(){ return dnISO(DEMO_DATE); }
+function dnDayOf(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||'')); return m?(Number(m[3])+' '+_THMON[Number(m[2])-1]):''; }
+function dnDmy(iso){ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso||'')); return m?(m[3]+'/'+m[2]+'/'+String((Number(m[1])+543)%100).padStart(2,'0')):'-'; }
+function dnPriceOf(no,iso){ const k=feedNoKey(no); const list=(MILLPRICE.rows&&MILLPRICE.rows[k])||[]; const d=iso||dnTodayISO();
+  const ok=list.filter(x=>x&&Number(x.p)>0&&String(x.from||'')<=d).sort((a,b)=>String(b.from).localeCompare(String(a.from))||(b.ts||0)-(a.ts||0)); return ok.length?Number(ok[0].p):0; }
+function dnFeedName(no){ const k=feedNoKey(no); const r=(fpData().rows||[]).find(x=>x&&String(x.no)===k); return r&&r.name?('อาหาร'+r.name):'อาหาร'; }
+function dnDrugs2t(r){ const rec=msRecipeFor(r.feedNo,r.formula); return rec.known?rec.list.map(d=>({n:d.n,kg:Number(d.kg)})):null; }
+function dnAddTxt(r){ return addMedList(r).map(d=>d.n+' '+fmt(addMedKg2t(d.g))+' กก.').join(' + '); }
+function dnBaht(n){   // จำนวนเงินเป็นตัวหนังสือ (บาท/สตางค์)
+  const D=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'], P=['','สิบ','ร้อย','พัน','หมื่น','แสน'];
+  const rd=x=>{ let s='', t=String(x); if(x===0) return ''; for(let i=0;i<t.length;i++){ const d=+t[i], p=t.length-i-1; if(!d) continue;
+      if(p===1&&d===1) s+='สิบ'; else if(p===1&&d===2) s+='ยี่สิบ'; else if(p===0&&d===1&&t.length>1) s+='เอ็ด'; else s+=D[d]+P[p]; } return s; };
+  const big=x=>{ if(x<1e6) return rd(x); return big(Math.floor(x/1e6))+'ล้าน'+rd(x%1e6); };
+  const v=Math.round((Number(n)||0)*100), b=Math.floor(v/100), st=v%100;
+  if(!b&&!st) return 'ศูนย์บาทถ้วน';
+  return (b?big(b)+'บาท':'')+(st?rd(st)+'สตางค์':'ถ้วน');
+}
+/* ── 💰 ตารางราคาขายของโรงงาน ── */
+async function dnSavePrice(){
+  if(!millCanEdit()){ toast('บัญชีนี้ดูได้อย่างเดียว'); return; }
+  const no=feedNoKey(msVal('dnPNo')), p=Number(msVal('dnPVal'))||0, from=msVal('dnPFrom')||dnTodayISO();
+  if(!no){ toast('ใส่เบอร์อาหาร'); return; } if(!(p>0)){ toast('ใส่ราคา บ./กก.'); return; }
+  const rows=JSON.parse(JSON.stringify(MILLPRICE.rows||{})); rows[no]=(rows[no]||[]).filter(x=>x&&x.from!==from); rows[no].push({p:Math.round(p*100)/100,from:from,by:whoNow(),ts:Date.now()});
+  if(dnOnline()){
+    const r=await supaFetch('/rest/v1/rpc/save_millprice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_doc:{rev:MILLPRICE.rev,rows:rows},p_rev:MILLPRICE.rev||0})});
+    let j=null; try{ j=r&&r.ok?await r.json():null; }catch(e){}
+    if(!j){ toast('❌ บันทึกราคาไม่ขึ้นระบบกลาง — เช็คเน็ตแล้วลองใหม่'); return; }
+    if(j.conflict){ dnApplyPrice(j.doc); toast('⚠️ มีเครื่องอื่นแก้ราคาพร้อมกัน — โหลดของล่าสุดแล้ว กดบันทึกอีกครั้ง'); millRe(); return; }
+    MILLPRICE={rev:Number(j.rev)||((MILLPRICE.rev||0)+1),rows:rows};
+  } else MILLPRICE={rev:(MILLPRICE.rev||0)+1,rows:rows};
+  logAudit('โรงงานอาหาร','ราคา '+no,'ตั้งราคาขาย',null,fmt(p)+' บ./กก. เริ่ม '+dnDmy(from));
+  toast('💰 บันทึกราคาเบอร์ '+no+' = '+p.toFixed(2)+' บ./กก. (เริ่ม '+dnDmy(from)+')'); millRe();
+}
+function dnPriceCardHTML(all,canEdit){
+  if(!dnCanSee()) return '';
+  const nos=[...new Set((all||[]).map(r=>feedNoKey(r.feedNo)).filter(Boolean).concat(Object.keys(MILLPRICE.rows||{})))].sort((a,b)=>String(a).localeCompare(String(b),'th',{numeric:true}));
+  const today=dnTodayISO();
+  const body=nos.map(no=>{ const p=dnPriceOf(no,today); const hist=((MILLPRICE.rows||{})[no]||[]).slice().sort((a,b)=>String(b.from).localeCompare(String(a.from)));
+    const next=hist.find(x=>String(x.from)>today);
+    return `<tr><td><b>${escA(no)}</b> <span class="sub">${escA(dnFeedName(no).replace(/^อาหาร/,''))}</span></td><td class="num">${p?'<b>'+p.toFixed(2)+'</b>':'<span style="color:#c0392b">ยังไม่ตั้ง</span>'}</td>
+      <td class="sub" style="font-size:12px">${hist.length?hist.slice(0,3).map(x=>Number(x.p).toFixed(2)+' ตั้งแต่ '+dnDmy(x.from)).join(' · '):'-'}${next?' · <b>ราคาใหม่เริ่ม '+dnDmy(next.from)+'</b>':''}</td>
+      ${canEdit?`<td><button class="btn ghost sm" onclick="document.getElementById('dnPNo').value='${escA(no)}';document.getElementById('dnPVal').focus()">✏️</button></td>`:''}</tr>`; }).join('');
+  return `<div class="card">
+    <h3 style="cursor:pointer" onclick="_dnPriceOpen=!_dnPriceOpen;renderMillOrders()">💰 ราคาขายอาหาร (บ./กก.) <span class="more">เห็นเฉพาะโรงงาน/เจ้าของ · ${_dnPriceOpen?'▲ ซ่อน':'▼ เปิด'}</span></h3>
+    ${_dnPriceOpen?`<div style="overflow-x:auto"><table><thead><tr><th>เบอร์</th><th class="num">ราคาวันนี้</th><th>ประวัติ</th>${canEdit?'<th></th>':''}</tr></thead><tbody>${body||'<tr><td colspan="4" class="sub">ยังไม่มีเบอร์</td></tr>'}</tbody></table></div>
+    ${canEdit?`<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin-top:10px">
+      <div><label style="font-size:12px;font-weight:700">เบอร์</label><br><input id="dnPNo" class="cin" style="max-width:90px" placeholder="110"></div>
+      <div><label style="font-size:12px;font-weight:700">ราคา บ./กก.</label><br><input id="dnPVal" class="cin" type="number" step="0.01" style="max-width:110px" placeholder="14.92"></div>
+      <div><label style="font-size:12px;font-weight:700">เริ่มใช้วันที่</label><br><input id="dnPFrom" class="cin" type="date" value="${today}" style="max-width:150px"></div>
+      <button class="btn" onclick="dnSavePrice()">💾 บันทึกราคา</button></div>
+      <div class="sub" style="font-size:12px;margin-top:6px">ราคาใหม่ใช้กับใบส่งที่วันส่งตั้งแต่วันเริ่มใช้ · ใบที่ออกไปแล้วไม่เปลี่ยน · แก้ราคาเฉพาะเที่ยวได้ในหน้าออกใบ</div>`:''}`:''}
+  </div>`;
+}
+/* ── ☑️ เลือกหลังขึ้นรถ ── */
+function dnSelRows(){ const ids=Object.keys(millSel).filter(k=>millSel[k]); return millRows().filter(r=>ids.includes(String(r._id))&&(millStOf(r)==='new'||millStOf(r)==='ack')); }
+function dnTick(id,on){ const r=millRows().find(x=>String(x._id)===String(id)); if(!r) return;
+  if(on){ const cur=dnSelRows(); if(cur.length&&cur[0].farm!==r.farm){ millSel={}; toast('ใบส่ง 1 ใบ = ฟาร์มเดียว — ล้างที่เลือกของ '+cur[0].farm+' แล้ว'); } millSel[id]=true; }
+  else delete millSel[id];
+  millRe(); }
+function dnBarHTML(farm){ const sel=dnSelRows().filter(r=>r.farm===farm); if(!sel.length) return '';
+  return `<div style="position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#e8f0fb;border:1px solid #b9cdea;border-radius:10px;padding:8px 10px;margin:6px 0 8px">
+    <b style="color:#2b5fa8">🚚 เลือก ${fmt(sel.length)} หลัง</b><span class="sub">${sel.map(r=>escA(r.house)).join(', ')}</span>
+    <button class="btn" style="margin-left:auto" onclick="dnOpenForm()">📄 ลงส่งของ + ออกใบส่ง</button>
+    <button class="btn ghost sm" onclick="millSel={};millRe()">ล้าง</button></div>`; }
+/* ── 📝 หน้าออกใบ (กล่องลอย) ── */
+function dnOpenForm(){
+  if(!millCanEdit()){ toast('บัญชีนี้ดูได้อย่างเดียว'); return; }
+  const sel=dnSelRows(); if(!sel.length){ toast('ติ๊กเลือกหลังที่ขึ้นรถก่อน'); return; }
+  const farm=sel[0].farm, iso=dnTodayISO();
+  const rows=sel.slice().sort((a,b)=>String(a.feedNo||'').localeCompare(String(b.feedNo||''),'th',{numeric:true})||String(a.formula||'').localeCompare(String(b.formula||''))||millXlsHouseKey(a.house)[1]-millXlsHouseKey(b.house)[1]);
+  const old=document.getElementById('dnFormOv'); if(old) old.remove();
+  const ov=document.createElement('div'); ov.id='dnFormOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:130;background:rgba(10,30,26,.55);display:flex;align-items:flex-start;justify-content:center;padding:14px 8px;box-sizing:border-box;overflow:auto';
+  const inp='class="cin" style="width:100%;min-width:64px"';
+  ov.innerHTML=`<div role="dialog" aria-modal="true" style="background:var(--card,#fff);border-radius:14px;padding:14px 16px;max-width:980px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><b style="font-size:17px;color:#2b5fa8;flex:1">📄 ลงส่งของ + ออกใบส่งอาหาร · ${escA(farm)}</b><button class="btn ghost sm" onclick="document.getElementById('dnFormOv').remove()">✕</button></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">
+      <div><label style="font-size:12px;font-weight:700">วันที่ส่ง</label><br><input id="dnFDate" class="cin" type="date" value="${iso}" style="max-width:150px" onchange="dnFormRefreshPrice()"></div>
+      <div><label style="font-size:12px;font-weight:700">ทะเบียนรถ</label><br><input id="dnFTruck" class="cin" style="max-width:130px" placeholder="82-1916"></div>
+      <div><label style="font-size:12px;font-weight:700">คนส่งของ / คนขับ</label><br><input id="dnFSender" class="cin" style="max-width:170px" placeholder="ชื่อ"></div>
+      <div><label style="font-size:12px;font-weight:700">อ้างอิงบิลกระดาษ <span class="hint">(ถ้ามี)</span></label><br><input id="dnFRef" class="cin" style="max-width:190px" placeholder="เล่ม 691 เลขที่ 34506"></div>
+    </div>
+    <div style="overflow-x:auto"><table><thead><tr><th>หลัง</th><th>เบอร์ · สูตร</th><th class="num">สั่ง</th><th>ส่งจริง (กก.)</th><th>ถังบนรถ</th><th>ยาเพิ่มหมอ (ต่อ 2 ตัน)</th><th>ราคา/กก.</th><th class="num">จำนวนเงิน</th></tr></thead>
+    <tbody>${rows.map(r=>{ const id=escA(r._id), drugs=dnDrugs2t(r);
+      return `<tr data-dn="${id}"><td><b>${escA(r.house)}</b><div class="sub" style="font-size:11px">${escA(r.by||r.hvet||'')} · สั่ง ${escA(r.date||'')}</div></td>
+        <td><b>${escA(r.feedNo||'-')}</b>${r.formula?' · '+escA(r.formula):''}${drugs?'':'<div style="color:#c0392b;font-size:11px">⚠ ไม่รู้สูตร (⚗️)</div>'}${millXlsNoteLeft(r.note)?'<div style="color:#c0392b;font-size:11px">📝 '+escA(String(r.note).trim())+'</div>':''}</td>
+        <td class="num">${fmt(millKgOf(r))}</td>
+        <td><input ${inp} type="number" id="dnK_${id}" value="" placeholder="${millKgOf(r)||''}" oninput="dnFormSum()"></td>
+        <td><input ${inp} id="dnT_${id}" placeholder="เช่น 13"></td>
+        <td><input class="cin" style="width:100%;min-width:170px" id="dnA_${id}" value="${escA(dnAddTxt(r))}" placeholder="—"></td>
+        <td><input ${inp} type="number" step="0.01" id="dnP_${id}" data-no="${escA(feedNoKey(r.feedNo))}" value="${dnPriceOf(r.feedNo,iso)||''}" oninput="dnFormSum()"></td>
+        <td class="num" id="dnM_${id}">-</td></tr>`; }).join('')}
+    <tr style="font-weight:800;background:#fafbf7"><td colspan="3">รวม ${fmt(rows.length)} หลัง</td><td id="dnSumK" class="num">-</td><td colspan="3"></td><td id="dnSumM" class="num">-</td></tr></tbody></table></div>
+    <div class="sub" style="font-size:12px;margin:8px 0">ใส่ กก.ที่ชั่งจริงทุกหลัง · ถังบนรถใส่ได้หลายถัง เช่น 3,4 · ยาเพิ่มหมอแก้ได้ถ้าใส่จริงต่างจากที่หมอสั่ง · ราคาดึงจากตาราง 💰 (แก้เฉพาะเที่ยวนี้ได้) · <b>ยังไม่ตัดยาจากคลังโรงงาน</b></div>
+    <div style="display:flex;gap:8px"><button class="btn ghost" style="flex:1" onclick="document.getElementById('dnFormOv').remove()">ยกเลิก</button>
+      <button class="btn" id="dnFSave" style="flex:2" onclick="dnFormSave()">💾 ลงส่งของ + ออกใบส่ง</button></div></div>`;
+  document.body.appendChild(ov); ov._rows=rows; ov._farm=farm; dnFormSum();
+}
+function dnFormRefreshPrice(){ const ov=document.getElementById('dnFormOv'); if(!ov) return; const iso=msVal('dnFDate')||dnTodayISO();
+  (ov._rows||[]).forEach(r=>{ const e=document.getElementById('dnP_'+r._id); const p=dnPriceOf(r.feedNo,iso); if(e&&p) e.value=p; }); dnFormSum(); }
+function dnFormSum(){ const ov=document.getElementById('dnFormOv'); if(!ov) return; let K=0,M=0;
+  (ov._rows||[]).forEach(r=>{ const k=Number(msVal('dnK_'+r._id))||0, p=Number(msVal('dnP_'+r._id))||0, m=Math.round(k*p*100)/100; K+=k; M+=m;
+    const c=document.getElementById('dnM_'+r._id); if(c) c.textContent=(k&&p)?m.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'; });
+  const a=document.getElementById('dnSumK'), b=document.getElementById('dnSumM'); if(a) a.textContent=K?fmt(K):'-'; if(b) b.textContent=M?M.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):'-'; }
+async function dnFormSave(){
+  const ov=document.getElementById('dnFormOv'); if(!ov||_millBusy) return;
+  const iso=msVal('dnFDate'); if(!/^\d{4}-\d{2}-\d{2}$/.test(iso)){ toast('ใส่วันที่ส่ง'); return; }
+  const lines=[]; let bad='';
+  (ov._rows||[]).forEach(r=>{ if(bad) return; const id=r._id, kg=Number(msVal('dnK_'+id))||0, tank=msVal('dnT_'+id), price=Number(msVal('dnP_'+id))||0;
+    if(!(kg>0)) bad='ใส่ กก.ที่ส่งจริงของ '+r.house; else if(!tank) bad='ใส่เลขถังบนรถของ '+r.house; else if(!(price>0)) bad='ใส่ราคา/กก. ของ '+r.house;
+    lines.push({hid:r.hid,reqId:String(id),house:r.house,vet:String(r.by||r.hvet||''),feedNo:feedNoKey(r.feedNo),feedName:dnFeedName(r.feedNo),formula:String(r.formula||''),
+      drugs:dnDrugs2t(r),add:msVal('dnA_'+id),note:millXlsNoteLeft(r.note)?String(r.note).trim():'',odate:r.date||'',ordered:millKgOf(r),kg:kg,tank:tank,price:Math.round(price*100)/100}); });
+  if(bad){ toast('⚠️ '+bad); return; }
+  const doc={farm:ov._farm,sendDate:iso,sendDay:dnDayOf(iso),truck:msVal('dnFTruck'),sender:msVal('dnFSender'),paperRef:msVal('dnFRef'),by:whoNow(),lines:lines};
+  const btn=document.getElementById('dnFSave'); if(btn){ btn.disabled=true; btn.textContent='⏳ กำลังบันทึก…'; }
+  _millBusy=true;
+  try{
+    let res=null;
+    if(dnOnline()){
+      const r=await supaFetch('/rest/v1/rpc/mill_dn_create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_doc:doc})});
+      if(!r||!r.ok){ let t=''; try{ t=r?await r.text():''; }catch(e){}
+        const m=/(already_sent|already_received|req_not_found|farm_mismatch|bad_kg):([^"\\]*)/.exec(t);
+        const why=m?({already_sent:'ส่งไปแล้ว',already_received:'ฟาร์มรับของไปแล้ว',req_not_found:'ไม่พบใบสั่ง (หมออาจลบ)',farm_mismatch:'คนละฟาร์ม',bad_kg:'กก.ไม่ถูก'}[m[1]]+' — '+m[2]):'เช็คเน็ตแล้วลองใหม่';
+        toast('❌ ออกใบไม่สำเร็จ: '+why); return; }
+      res=await r.json();
+    } else { _dnLocalSeq++; res={ok:true,id:-_dnLocalSeq,no:'DN'+String((DEMO_DATE.getFullYear()+543)%100)+'-T'+String(_dnLocalSeq).padStart(3,'0'),ts:Date.now()}; }
+    const ts=Number(res.ts)||Date.now();
+    lines.forEach(l=>{ const patch={mlSentTs:ts,mlSentDate:doc.sendDay,mlSentKg:l.kg,mlSentBy:doc.by,mlTruck:doc.truck||null,mlDn:res.no,mlTankNo:l.tank};
+      const h=HOUSES.find(x=>x&&x.id===l.hid); const q=h&&(h.feedReqs||[]).find(x=>x&&String(x._id)===l.reqId);
+      if(q){ if(!q.mlAckTs){ q.mlAckTs=ts; q.mlAckBy=doc.by; } Object.keys(patch).forEach(k=>{ if(patch[k]==null) delete q[k]; else q[k]=patch[k]; }); } });
+    if(!dnOnline()) try{ queueSave(); }catch(e){}
+    const total=lines.reduce((s,l)=>s+Math.round(l.kg*l.price*100)/100,0), kgAll=lines.reduce((s,l)=>s+l.kg,0);
+    const rec={id:res.id,no:res.no,farm:doc.farm,send_date:iso,doc:Object.assign({},doc,{no:res.no,ts:ts}),total:total,total_kg:kgAll,created_by:doc.by,created_at:new Date(ts).toISOString(),void_at:null};
+    DNOTES=[rec].concat(DNOTES||[]);
+    logAudit('สั่งอาหาร',doc.farm,'โรงงานออกใบส่งอาหาร',null,res.no+' · '+lines.map(l=>l.house+' '+fmt(l.kg)).join(', ')+' · '+fmt(kgAll)+' กก.'+(doc.truck?' · '+doc.truck:''));
+    millSel={}; ov.remove(); millRe();
+    toast('✅ ออกใบ '+res.no+' แล้ว · ลงส่งของ '+lines.length+' หลัง'); dnView(rec);
+  } finally{ _millBusy=false; const b=document.getElementById('dnFSave'); if(b){ b.disabled=false; b.textContent='💾 ลงส่งของ + ออกใบส่ง'; } }
+}
+/* ── 📚 รายการใบส่ง ── */
+async function dnLoad(force){
+  if(!dnCanSee()||_dnLoading) return; if(DNOTES&&!force) return;
+  if(!dnOnline()){ DNOTES=DNOTES||[]; return; }
+  _dnLoading=true;
+  try{ const r=await supaFetch('/rest/v1/mill_dnotes?select=*&order=id.desc&limit=80',{method:'GET'}); if(r&&r.ok){ DNOTES=await r.json(); millRe(); } }
+  catch(e){ console.warn('dnLoad',e); } finally{ _dnLoading=false; }
+}
+function dnListHTML(){
+  if(!dnCanSee()) return '';
+  if(DNOTES===null){ setTimeout(()=>dnLoad(),0); return '<div class="card"><h3>📄 ใบส่งอาหาร</h3><div class="sub">⏳ กำลังโหลด…</div></div>'; }
+  const list=(DNOTES||[]).filter(d=>!millFarm||d.farm===millFarm).slice(0,40);
+  const money=v=>Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return `<div class="card"><h3>📄 ใบส่งอาหาร <span class="more">${fmt(list.length)} ใบล่าสุด${millFarm?' · '+escA(millFarm):''} · <a href="javascript:void 0" onclick="dnLoad(true)">🔄</a></span></h3>
+    ${list.length?`<div style="overflow-x:auto"><table><thead><tr><th>เลขที่</th><th>วันที่ส่ง</th><th>ฟาร์ม</th><th>หลัง</th><th>รถ</th><th class="num">กก.</th><th class="num">จำนวนเงิน</th><th></th></tr></thead>
+    <tbody>${list.map(d=>{ const ls=(d.doc&&d.doc.lines)||[], v=!!d.void_at;
+      return `<tr style="${v?'color:#999;text-decoration:line-through':''}"><td><b>${escA(d.no)}</b>${d.doc&&d.doc.paperRef?'<div class="sub" style="font-size:11px;text-decoration:none">อ้างอิง '+escA(d.doc.paperRef)+'</div>':''}</td><td>${dnDmy(d.send_date)}</td><td>${escA(d.farm)}</td>
+        <td>${ls.map(l=>escA(l.house)).join(', ')}</td><td>${escA((d.doc&&d.doc.truck)||'-')}</td><td class="num">${fmt(Number(d.total_kg)||0)}</td><td class="num"><b>${money(d.total)}</b></td>
+        <td style="white-space:nowrap;text-decoration:none">${v?'<span style="color:#c0392b;font-weight:700">❌ ยกเลิก</span>':`<button class="btn sm" onclick="dnView(dnFind(${Number(d.id)}))">📄 ดู/พิมพ์</button>${millCanEdit()?` <button class="btn ghost sm" title="ยกเลิกใบ" onclick="dnVoidAsk(${Number(d.id)})">❌</button>`:''}`}</td></tr>`; }).join('')}</tbody></table></div>`
+    :'<div class="sub">ยังไม่มีใบส่ง — ติ๊ก ☑️ หลังที่ขึ้นรถในตารางด้านล่าง แล้วกด 📄 ลงส่งของ + ออกใบส่ง</div>'}</div>`;
+}
+function dnViewNo(no){ const d=(DNOTES||[]).find(x=>x.no===no); if(d) dnView(d); else { toast('⏳ กำลังโหลดรายการใบส่ง…'); dnLoad(true).then(()=>{ const e=(DNOTES||[]).find(x=>x.no===no); if(e) dnView(e); else toast('ไม่พบใบ '+no); }); } }
+function dnFind(id){ return (DNOTES||[]).find(d=>Number(d.id)===Number(id)); }
+function dnVoidAsk(id){ const d=dnFind(id); if(!d) return;
+  const old=document.getElementById('millAckOv'); if(old) old.remove();
+  const ov=document.createElement('div'); ov.id='millAckOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:130;background:rgba(10,30,26,.55);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box';
+  ov.innerHTML=`<div role="dialog" aria-modal="true" style="background:var(--card,#fff);border-radius:14px;padding:16px 18px;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,.35)">
+    <div style="font-weight:800;font-size:16px;color:#c0392b;margin-bottom:8px">❌ ยกเลิกใบส่ง ${escA(d.no)}</div>
+    <div style="font-size:14px;margin-bottom:8px">${escA(d.farm)} · ${dnDmy(d.send_date)} · ${((d.doc&&d.doc.lines)||[]).map(l=>escA(l.house)).join(', ')}</div>
+    <div class="sub" style="font-size:12.5px;margin-bottom:8px">ทุกหลังในใบจะกลับเป็น 🏭 กำลังผลิต (ยังไม่ส่ง) · เลขที่ใบนี้ไม่นำกลับมาใช้ · ยกเลิกไม่ได้ถ้าฟาร์มลงรับของแล้ว</div>
+    <input id="dnVNote" class="cin" style="width:100%;margin-bottom:10px" placeholder="เหตุผล เช่น ลง กก.ผิด">
+    <div style="display:flex;gap:8px"><button type="button" class="btn ghost" id="dnVNo" style="flex:1">ไม่ยกเลิก</button>
+      <button type="button" class="btn" id="dnVYes" style="flex:1;background:#c0392b;border-color:#c0392b;color:#fff">ยกเลิกใบนี้</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#dnVNo').onclick=()=>ov.remove();
+  ov.querySelector('#dnVYes').onclick=()=>{ const note=msVal('dnVNote'); ov.remove(); dnVoid(d,note); };
+}
+async function dnVoid(d,note){
+  if(!millCanEdit()||_millBusy) return; _millBusy=true;
+  try{
+    const ls=(d.doc&&d.doc.lines)||[];
+    const got=ls.find(l=>{ const h=HOUSES.find(x=>x&&x.id===l.hid); const q=h&&(h.feedReqs||[]).find(x=>x&&String(x._id)===String(l.reqId)); return q&&q.recvAt&&q.mlDn===d.no; });
+    if(got){ toast('❌ ยกเลิกไม่ได้ — '+got.house+' ลงรับของแล้ว'); return; }
+    if(dnOnline()){
+      const r=await supaFetch('/rest/v1/rpc/mill_dn_void',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({p_id:d.id,p_note:note||'',p_by:whoNow()})});
+      if(!r||!r.ok){ let t=''; try{ t=r?await r.text():''; }catch(e){} const m=/already_received:([^"\\]*)/.exec(t); toast('❌ ยกเลิกไม่สำเร็จ'+(m?' — '+m[1]+' ลงรับของแล้ว':' — เช็คเน็ตแล้วลองใหม่')); return; }
+    }
+    const ks=['mlSentTs','mlSentDate','mlSentKg','mlSentBy','mlTruck','mlNote','mlMix','mlMixN','mlDn','mlTankNo'];
+    ls.forEach(l=>{ const h=HOUSES.find(x=>x&&x.id===l.hid); const q=h&&(h.feedReqs||[]).find(x=>x&&String(x._id)===String(l.reqId)); if(q&&q.mlDn===d.no) ks.forEach(k=>delete q[k]); });
+    if(!dnOnline()) try{ queueSave(); }catch(e){}
+    d.void_at=new Date().toISOString(); d.void_note=note||'';
+    logAudit('สั่งอาหาร',d.farm,'โรงงานยกเลิกใบส่งอาหาร',null,d.no+(note?' · '+note:''));
+    toast('❌ ยกเลิกใบ '+d.no+' แล้ว — หลังในใบกลับเป็นกำลังผลิต');
+  } finally{ _millBusy=false; }
+  millRe();
+}
+/* ── 🖨️ ตัวใบ (A4 ต้นฉบับ/สำเนา · รูปส่งไลน์) ── */
+function dnBodyHTML(d,tag){
+  const doc=d.doc||{}, ls=doc.lines||[], money=v=>Number(v||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const CIRC='⓪①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+  const circ=t=>String(t||'').split(/[,\s]+/).filter(Boolean).map(x=>(/^\d+$/.test(x)&&+x<=20)?CIRC[+x]:escA(x)).join(' ');
+  const groups=[]; ls.forEach(l=>{ const k=l.feedNo+'|'+l.formula; let g=groups.find(x=>x.k===k); if(!g){ g={k,l,rows:[]}; groups.push(g); } g.rows.push(l); });
+  let rows='', K=0, M=0;
+  groups.forEach(g=>{ const l=g.l, dr=Array.isArray(l.drugs)?(l.drugs.length?l.drugs.map(x=>escA(x.n)+' '+fmt(x.kg)+' กก.').join('&nbsp;&nbsp;·&nbsp;&nbsp;'):'— ไม่ใส่ยา —'):'⚠ ไม่รู้สูตร';
+    rows+=`<tr class="grp"><td colspan="7"><b>${escA(l.feedName||'อาหาร')} เบอร์ ${escA(l.feedNo)}${l.formula?' · '+escA(l.formula):''}</b><div class="dr">ยาตามสูตร (ต่ออาหาร 2 ตัน): ${dr}</div></td></tr>`;
+    g.rows.forEach(x=>{ const amt=Math.round(x.kg*x.price*100)/100; K+=x.kg; M+=amt;
+      rows+=`<tr><td class="tk">${circ(x.tank)}</td><td class="h">${escA(x.house)}</td><td>${escA(x.vet)}</td><td class="add">${x.add?'+ '+escA(x.add):'–'}${x.note?'<div class="nt">📝 '+escA(x.note)+'</div>':''}</td>
+        <td class="n">${fmt(x.kg)}</td><td class="n">${Number(x.price).toFixed(2)}</td><td class="n b">${money(amt)}</td></tr>`; }); });
+  rows+=`<tr class="tot"><td colspan="4">รวม ${fmt(ls.length)} หลัง <span class="baht">(${dnBaht(M)})</span></td><td class="n">${fmt(K)}</td><td></td><td class="n">${money(M)}</td></tr>`;
+  const od=[...new Set(ls.map(l=>l.odate).filter(Boolean))].join(', ');
+  const badge=tag?`<span class="badge ${tag==='ต้นฉบับ'?'o':'c'}">${tag}</span>`:'';
+  const t=new Date(Number(doc.ts)||Date.parse(d.created_at)||Date.now()); const tm=dnDmy(dnISO(t))+' '+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+  return `<div class="hd"><div class="co"><div class="cn">${DN_CO.name}</div><div class="ca">${DN_CO.addr}</div><div class="ca">${DN_CO.tax}</div></div>
+    <div class="dn"><div class="tt">ใบส่งอาหาร ${badge}</div><div>เลขที่ <b>${escA(d.no)}</b></div>${doc.paperRef?'<div class="ref">อ้างอิงบิลกระดาษ '+escA(doc.paperRef)+'</div>':''}</div></div>
+  <div class="info"><span>นาม <b>${escA(d.farm)}</b></span><span>วันที่ส่ง <b>${dnDmy(d.send_date)}</b></span>${doc.truck?'<span>ทะเบียนรถ <b>'+escA(doc.truck)+'</b></span>':''}${od?'<span>หมอสั่งวันที่ '+escA(od)+'</span>':''}</div>
+  <table><thead><tr><th class="tk">ถังบนรถ</th><th>หลัง</th><th>หมอ</th><th>ยาเพิ่มหมอ (ต่อ 2 ตัน)</th><th class="n">จำนวน (กก.)</th><th class="n">ราคา/กก.</th><th class="n">จำนวนเงิน</th></tr></thead><tbody>${rows}</tbody></table>
+  <div class="ok">ได้รับสินค้าดังรายการข้างบนไว้ถูกต้องในสภาพเรียบร้อยดีแล้ว</div>
+  <div class="sig"><div>ผู้รับของ ........................................</div><div>ผู้ส่งของ ${doc.sender?'<b>'+escA(doc.sender)+'</b> ':''}........................................</div><div>ผู้รับเงิน ........................................</div></div>
+  <div class="ft">ออกจากระบบ pigfarm · ${escA(d.created_by||doc.by||'')} · ${tm}${d.void_at?' · <b style="color:#c0392b">❌ ยกเลิกแล้ว</b>':''}</div>`;
+}
+const DN_CSS=`<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:Sarabun,Tahoma,sans-serif;color:#1d2b28;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #1f6b4a;padding-bottom:7px}.cn{font-weight:800;color:#1f6b4a}.ca{color:#4b5a57}.dn{text-align:right}.tt{font-weight:800}
+.badge{border-radius:6px;padding:0 8px;color:#fff;font-weight:700;vertical-align:middle}.badge.o{background:#1f6b4a}.badge.c{background:#8a6d1f}.ref{color:#4b5a57}.info{display:flex;gap:28px;flex-wrap:wrap;margin:10px 0 8px}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #b5c1be;padding:5px 9px;text-align:left;vertical-align:middle}th{background:#e3efe8;font-weight:800}.n{text-align:right;white-space:nowrap}.b{font-weight:700}
+.tk{text-align:center;white-space:nowrap}td.tk{font-size:1.35em;font-weight:700;color:#1f6b4a;line-height:1}td.h{font-weight:800}.add{color:#c0392b;font-weight:600}.nt{color:#c0392b;font-weight:400;font-size:.85em}
+tr.grp td{background:#f3f6f5;padding-top:6px;padding-bottom:6px}.dr{color:#3d4f4b;font-weight:400;font-size:.92em;margin-top:2px}tr.tot td{font-weight:800;background:#fafbf7;white-space:nowrap}.baht{font-weight:400;font-size:.86em}
+.ok{margin-top:7px;color:#4b5a57}.sig{display:flex;justify-content:space-between;margin-top:26px}.ft{margin-top:8px;color:#8a9894;text-align:right}</style>`;
+function dnA4HTML(d){ const n=((d.doc&&d.doc.lines)||[]).length, two=n<=6;   // ≤6 หลัง = ครึ่งแผ่น 2 ส่วน · มากกว่านั้น = ต้นฉบับ/สำเนา คนละแผ่น
+  return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ใบส่งอาหาร ${escA(d.no)}</title>${DN_CSS}<style>@page{size:A4;margin:0}body{width:210mm}
+  .half{height:${two?'148mm':'297mm'};padding:9mm 12mm 6mm;font-size:10.8pt;overflow:hidden}.cn{font-size:13pt}.tt{font-size:17pt}.ca,.ref,.ft{font-size:8.6pt}
+  .cut{border-top:1.5px dashed #888;position:relative;height:0}.cut span{position:absolute;left:50%;top:-8pt;transform:translateX(-50%);background:#fff;font-size:7.5pt;color:#888;padding:0 6px}.pb{page-break-after:always}</style></head><body>
+  <div class="half${two?'':' pb'}">${dnBodyHTML(d,'ต้นฉบับ')}</div>${two?'<div class="cut"><span>✂ ตัดตรงนี้</span></div>':''}<div class="half">${dnBodyHTML(d,'สำเนา')}</div></body></html>`; }
+function dnLineHTML(d){ return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8">${DN_CSS}<style>body{width:1000px}.page{padding:40px 40px 32px;font-size:22px;background:#fff}
+  .cn{font-size:25px}.tt{font-size:34px}.ca,.ref,.ft{font-size:16px}th,td{padding:12px 10px}.dr{font-size:18px;margin-top:4px}.sig{font-size:18px}.baht{font-size:15px}tbody tr:not(.grp) td{white-space:nowrap}tr.tot td{padding-left:10px;padding-right:10px}</style></head>
+  <body><div class="page">${dnBodyHTML(d,'')}</div></body></html>`; }
+function dnView(d){ if(!d) return; brA4Close(); const old=document.getElementById('dnViewOv'); if(old) old.remove();
+  const ov=document.createElement('div'); ov.id='dnViewOv';
+  ov.style.cssText='position:fixed;inset:0;z-index:135;background:#39434a;display:flex;flex-direction:column';
+  ov.innerHTML=`<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:#1f4d45;color:#fff;flex:0 0 auto;flex-wrap:wrap">
+    <b style="flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">📄 ใบส่งอาหาร ${escA(d.no)} · ${escA(d.farm)}${d.void_at?' · ❌ ยกเลิกแล้ว':''}</b>
+    <button type="button" class="btn sm" style="background:#fff;color:#1f4d45;font-weight:800" onclick="dnPrint()">🖨️ พิมพ์ A4</button>
+    <button type="button" class="btn sm" id="dnImgBtn" style="background:#fff;color:#1f4d45;font-weight:800" onclick="dnSaveImg()">📷 รูปส่งไลน์</button>
+    <button type="button" class="btn sm" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)" onclick="dnViewClose()">✕ ปิด</button></div>
+    <div id="dnSc" style="flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 8px 30px"><div id="dnWr" style="margin:0 auto;box-shadow:0 2px 12px rgba(0,0,0,.35);background:#fff;overflow:hidden"><iframe id="dnFr" title="ใบส่งอาหาร" style="border:0;width:794px;height:1123px;display:block;transform-origin:0 0"></iframe></div></div>`;
+  document.body.appendChild(ov); ov._d=d;
+  const f=document.getElementById('dnFr'); f.onload=dnFit; f.srcdoc=dnA4HTML(d); window.addEventListener('resize',dnFit); }
+function dnFit(){ const f=document.getElementById('dnFr'); if(!f) return;
+  const fit=()=>{ try{ const sc=document.getElementById('dnSc'); if(!sc) return; const H=Math.max(1123,f.contentWindow.document.body.scrollHeight); const s=Math.min(1,(sc.clientWidth-16)/794);
+      f.style.height=H+'px'; f.style.transform='scale('+s+')'; const wr=document.getElementById('dnWr'); if(wr){ wr.style.width=Math.round(794*s)+'px'; wr.style.height=Math.round(H*s)+'px'; } }catch(e){} };
+  fit(); try{ f.contentWindow.document.fonts.ready.then(fit); }catch(e){} setTimeout(fit,800); }
+function dnViewClose(){ const ov=document.getElementById('dnViewOv'); if(ov) ov.remove(); window.removeEventListener('resize',dnFit); }
+function dnPrint(){ const f=document.getElementById('dnFr'); if(!f) return; const go=()=>{ try{ pfPrintWin(f.contentWindow); }catch(e){ toast('พิมพ์ไม่สำเร็จ — ลองใหม่อีกครั้ง'); } };
+  try{ f.contentWindow.document.fonts.ready.then(()=>setTimeout(go,100)); }catch(e){ go(); } toast('🖨️ กระดาษ A4 แนวตั้ง · ไม่ต้องย่อ/ขยาย'); }
+async function dnSaveImg(){ const ov=document.getElementById('dnViewOv'); const d=ov&&ov._d; if(!d) return; const btn=document.getElementById('dnImgBtn'); if(btn){ btn.disabled=true; btn.textContent='⏳ กำลังสร้างรูป…'; }
+  const fr=document.createElement('iframe'); fr.style.cssText='position:fixed;left:-12000px;top:0;width:1000px;height:1400px;border:0'; document.body.appendChild(fr);
+  try{
+    await new Promise(ok=>{ fr.onload=ok; fr.srcdoc=dnLineHTML(d); });
+    const w=fr.contentWindow, doc=w.document;
+    if(!w.html2canvas){ await new Promise((ok,bad)=>{ const s=doc.createElement('script'); s.src=BR_H2C; s.onload=ok; s.onerror=()=>bad(new Error('โหลดตัวแปลงรูปไม่สำเร็จ — เช็คอินเทอร์เน็ตแล้วลองใหม่')); doc.head.appendChild(s); }); }
+    try{ await doc.fonts.ready; }catch(e){}
+    const pg=doc.querySelector('.page'); const cv=await w.html2canvas(pg,{scale:1.5,backgroundColor:'#ffffff',logging:false,windowWidth:1000,width:1000,height:pg.scrollHeight});
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png')); const url=URL.createObjectURL(blob), name='ใบส่งอาหาร-'+d.no+'.png';
+    const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+    const sc=document.getElementById('dnSc'); if(sc) sc.innerHTML='<div style="color:#fff;font-size:13px;text-align:center;margin:0 0 8px">✅ บันทึกรูปแล้ว — ถ้าเครื่องไม่บันทึกเอง ให้<b>กดค้างที่รูป</b>แล้วเลือกบันทึก/แชร์ไลน์</div><img src="'+url+'" style="display:block;max-width:100%;margin:0 auto;box-shadow:0 2px 12px rgba(0,0,0,.35)">';
+    toast('📷 บันทึกรูปแล้ว: '+name);
+  } catch(e){ toast('⚠️ สร้างรูปไม่สำเร็จ: '+(e&&e.message||e)); }
+  finally{ fr.remove(); if(btn){ btn.disabled=false; btn.textContent='📷 รูปส่งไลน์'; } } }
 function millXlsHouseKey(c){ const m=/^([A-Za-zก-๙]*)(\d*)/.exec(String(c||'')); return [String(m[1]||'').toUpperCase(),parseInt(m[2]||'0',10)||0]; }
 function millXlsDot(code){ const m=/^([A-Za-z]+)\.?\s*(\d+)$/.exec(String(code||'').trim()); return m?m[1].toUpperCase()+'.'+m[2]:String(code||''); }
 function millXlsKg(x){ const v=Math.round((Number(x)||0)*1000)/1000; return String(v); }
